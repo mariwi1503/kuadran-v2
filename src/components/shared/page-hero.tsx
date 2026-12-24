@@ -27,10 +27,10 @@ export function PageHero(props: PageHeroProps) {
   const { stage, title: titleWidth } = layouts[layout];
 
   return (
-    // Gradasi di desain dimulai dari balik navbar setinggi 88px, jadi latarnya dilebihkan ke atas.
+    // Gradasi di desain dimulai dari balik navbar, jadi latarnya dilebihkan ke atas.
     <section
       data-hero
-      className="relative flex flex-col overflow-hidden bg-hero bg-size-[100%_calc(100%+88px)] bg-bottom tablet:h-[clamp(582px,68vw-88px,652px)] desktop:h-193"
+      className="relative flex flex-col overflow-hidden bg-hero bg-size-[100%_calc(100%+var(--spacing-navbar))] bg-bottom tablet:h-[clamp(582px,68vw-88px,652px)] desktop:h-193"
     >
       <div
         className={cn(

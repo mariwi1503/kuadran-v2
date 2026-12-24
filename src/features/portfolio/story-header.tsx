@@ -22,8 +22,8 @@ export function StoryHeader({ project, story }: StoryHeaderProps) {
   ] as const;
 
   return (
-    // Gradasi di desain dimulai dari balik navbar setinggi 88px, jadi latarnya dilebihkan ke atas.
-    <section className="bg-hero bg-size-[100%_calc(100%+88px)] bg-bottom px-6 pt-12">
+    // Gradasi di desain dimulai dari balik navbar, jadi latarnya dilebihkan ke atas.
+    <section className="bg-hero bg-size-[100%_calc(100%+var(--spacing-navbar))] bg-bottom px-6 pt-12">
       <Container>
         <TextLink href={site.nav.portfolio.href} className="font-medium">
           {storyTexts.backLabel}

@@ -38,7 +38,7 @@ export function Navbar() {
         <nav
           aria-label="Utama"
           className={cn(
-            "relative bg-white px-6 py-5",
+            "relative bg-white px-6 py-2 nav:py-5",
             isStuck && "shadow-[0_1px_0_var(--color-line)]",
           )}
         >
@@ -51,7 +51,7 @@ export function Navbar() {
                 height={243}
                 sizes="178px"
                 loading="eager"
-                className="h-[clamp(38px,12vw,48px)] w-auto tablet:h-12"
+                className="h-10 w-auto nav:h-12"
               />
             </Link>
             <div className="hidden items-center gap-6 text-note font-medium nav:flex desktop:gap-9 desktop:text-base">

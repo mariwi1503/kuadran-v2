@@ -67,7 +67,7 @@
   --text-display--line-height: 1.12;
   --text-display--letter-spacing: -0.025em;
 
-  --spacing-navbar: 5.5rem;
+  --spacing-navbar: 4rem; /* 64px di ponsel dan tablet, 88px saat navbar lengkap */
 
   --background-image-hero: radial-gradient(
     75% 95% at 66% 38%,
@@ -81,6 +81,12 @@
     #e6e6e9 50%,
     #cdcdd2 100%
   );
+}
+
+:root {
+  @variant nav {
+    --spacing-navbar: 5.5rem;
+  }
 }
 
 /* inline: nilainya variabel dari next/font yang baru ada di elemen html. */
