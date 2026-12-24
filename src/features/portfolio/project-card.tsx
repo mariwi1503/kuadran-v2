@@ -1,0 +1,27 @@
+import Image from "next/image";
+import { getCategoryName } from "@/content/portfolio";
+import type { Project } from "@/content/types";
+import { CaseResult } from "@/components/shared/case-result";
+
+/** Kartu proyek di daftar portofolio. */
+export function ProjectCard({ project }: { project: Project }) {
+  const { service, client, title, description, result, image } = project;
+
+  return (
+    <article>
+      <Image
+        {...image}
+        alt={image.alt}
+        sizes="(min-width: 1101px) 628px, (min-width: 701px) 48vw, 100vw"
+        className="aspect-800/446 w-full bg-art-ground object-cover"
+      />
+      <p className="mt-6 flex flex-wrap gap-x-4.5 gap-y-0.5">
+        <span className="font-semibold">{getCategoryName(service)}</span>
+        <span className="text-muted">{client}</span>
+      </p>
+      <h2 className="mt-2 text-2xl leading-[1.3] font-semibold">{title}</h2>
+      <p className="mt-2.5 max-w-[540px]">{description}</p>
+      <CaseResult {...result} variant="card" />
+    </article>
+  );
+}

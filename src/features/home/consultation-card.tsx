@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { homeServices } from "@/content/home";
+import { consultation } from "@/content/services";
+
+export function ConsultationCard() {
+  const { description, points, action } = homeServices.consultation;
+
+  return (
+    <div className="flex flex-col justify-between gap-10 bg-brand px-6 py-7 tablet:p-10">
+      <div>
+        <h3 className="font-heading text-[32px] leading-[1.2] font-medium">
+          <Link href={consultation.href} className="underline decoration-2 underline-offset-[7px]">
+            {consultation.name}
+          </Link>
+        </h3>
+        <p className="mt-4.5 text-[19px]">{description}</p>
+        <ul className="mt-6 grid list-disc gap-2.5 pl-5 text-lg leading-[1.45]">
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      </div>
+      <Button href={action.href} variant="inverse" size="medium" className="self-start">
+        {action.label}
+      </Button>
+    </div>
+  );
+}

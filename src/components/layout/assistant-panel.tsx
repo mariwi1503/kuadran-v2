@@ -1,0 +1,137 @@
+import { useEffect, useId, useRef } from "react";
+import { ServiceIcon } from "@/components/shared/service-icon";
+import { assistant, assistantMenu, assistantTopics } from "@/content/assistant";
+import type { AssistantTopicId } from "@/content/assistant";
+import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { whatsappUrl } from "@/lib/whatsapp-url";
+import { AssistantMessage } from "./assistant-message";
+import { ChatIcon } from "./chat-icon";
+
+interface AssistantPanelProps {
+  id: string;
+  /** Pertanyaan yang sudah dipilih, dari yang paling awal. */
+  history: readonly AssistantTopicId[];
+  onAsk: (topic: AssistantTopicId) => void;
+  onReset: () => void;
+  /** Robot 3D berdiri di kiri kepala panel. Kalau tidak bisa tampil, diganti ikon. */
+  hasRobot: boolean;
+}
+
+export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: AssistantPanelProps) {
+  const titleId = useId();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const lastQuestionRef = useRef<HTMLDivElement>(null);
+  const firstOptionRef = useRef<HTMLButtonElement>(null);
+
+  const lastTopicId = history.at(-1);
+  const lastTopic = lastTopicId && assistantTopics[lastTopicId];
+  const options = lastTopic ? lastTopic.next : assistantMenu;
+  const adminUrl = whatsappUrl(
+    site.whatsapp,
+    assistant.adminMessage(lastTopicId === "other" ? undefined : lastTopic?.question),
+  );
+
+  // Pilihan yang baru diklik sudah hilang, jadi fokus dipindah ke pilihan berikutnya.
+  useEffect(() => {
+    firstOptionRef.current?.focus({ preventScroll: true });
+    scrollRef.current?.scrollTo({ top: (lastQuestionRef.current?.offsetTop ?? 0) - 16 });
+  }, [history.length]);
+
+  return (
+    <div
+      id={id}
+      role="dialog"
+      aria-labelledby={titleId}
+      className="fixed inset-x-4 bottom-23 z-20 flex h-[min(560px,calc(100dvh-148px))] flex-col border border-t-3 border-line-panel border-t-brand bg-white tablet:right-6 tablet:bottom-25 tablet:left-auto tablet:w-96"
+    >
+      <div
+        className={cn(
+          "flex h-18 flex-none items-center gap-3 bg-ink px-4 text-white",
+          hasRobot && "pl-25",
+        )}
+      >
+        {!hasRobot && (
+          <ServiceIcon service="consultation" className="size-8 flex-none text-brand-bright" />
+        )}
+        <div className="leading-[1.35]">
+          <h2 id={titleId} className="text-lg leading-[1.35] font-semibold">
+            {assistant.name}
+          </h2>
+          <p className="text-sm leading-[1.35] text-muted-dark">{assistant.note}</p>
+        </div>
+      </div>
+
+      <div ref={scrollRef} className="relative flex-1 overflow-y-auto overscroll-contain p-4">
+        <div role="log" aria-label={assistant.logLabel} className="grid gap-2.5">
+          <AssistantMessage value={assistant.greeting} />
+          {history.map((topicId, index) => {
+            const { question, answer, needsAdmin } = assistantTopics[topicId];
+            const isLast = index === history.length - 1;
+            return (
+              // Pertanyaan yang sama bisa dipilih lagi, jadi urutannya ikut menjadi kunci.
+              <div
+                key={`${index}-${topicId}`}
+                ref={isLast ? lastQuestionRef : undefined}
+                className="grid gap-2.5 pt-1.5"
+              >
+                <AssistantMessage value={question} isUser />
+                {answer.map((value, part) => (
+                  <AssistantMessage key={part} value={value} />
+                ))}
+                {needsAdmin && isLast && (
+                  <a
+                    href={adminUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm bg-brand px-4 text-[15px] font-semibold text-white no-underline"
+                  >
+                    <ChatIcon className="size-5 flex-none" />
+                    {assistant.adminAction}
+                  </a>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div
+          role="group"
+          aria-label={assistant.optionsLabel}
+          className="mt-4 flex flex-col items-start gap-2"
+        >
+          {options.map((topicId, index) => (
+            <button
+              key={topicId}
+              ref={index === 0 ? firstOptionRef : undefined}
+              type="button"
+              onClick={() => onAsk(topicId)}
+              className="min-h-11 rounded-sm border-[1.5px] border-field px-3.5 py-2 text-left text-[15px] leading-[1.4] font-medium hover:border-ink hover:bg-mist-light"
+            >
+              {assistantTopics[topicId].question}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 border-t border-line-panel px-4 py-2 text-[15px] font-semibold">
+        <button
+          type="button"
+          onClick={onReset}
+          disabled={!history.length}
+          className="min-h-11 disabled:cursor-default disabled:text-subtle"
+        >
+          {assistant.menuLabel}
+        </button>
+        <a
+          href={adminUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 text-brand-text no-underline"
+        >
+          <ChatIcon className="size-5 flex-none" />
+          {assistant.adminLabel}
+        </a>
+      </div>
+    </div>
+  );
+}

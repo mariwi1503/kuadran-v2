@@ -1,0 +1,40 @@
+import Image from "next/image";
+import Link from "next/link";
+import { CaseResult } from "@/components/shared/case-result";
+import { Button } from "@/components/ui/button";
+import { getCategoryName, projectList } from "@/content/portfolio";
+import { site } from "@/content/site";
+import type { Project } from "@/content/types";
+
+/** Proyek utama dengan tautan ke cerita lengkapnya. */
+export function LeadProject({ project }: { project: Project }) {
+  const { slug, service, client, title, description, result, image } = project;
+  const href = `${site.nav.portfolio.href}/${slug}`;
+
+  return (
+    <article className="mb-18 grid items-start gap-11 tablet:grid-cols-[7fr_5fr] tablet:gap-x-8 tablet:gap-y-12 desktop:items-center desktop:gap-14">
+      <Link href={href} aria-label={`Buka proyek ${title}`} className="block">
+        <Image
+          {...image}
+          alt={image.alt}
+          sizes="(min-width: 1101px) 733px, (min-width: 701px) 55vw, 100vw"
+          className="aspect-800/446 w-full bg-art-ground object-cover"
+        />
+      </Link>
+      <div>
+        <p className="flex flex-wrap gap-x-4.5 gap-y-0.5">
+          <span className="font-semibold">{getCategoryName(service)}</span>
+          <span className="text-muted">{client}</span>
+        </p>
+        <h2 className="mt-2 text-[30px] leading-[1.3] font-semibold">{title}</h2>
+        <p className="mt-3 text-lg leading-[1.6]">{description}</p>
+        <CaseResult {...result} variant="lead" />
+        <p className="mt-6">
+          <Button href={href} variant="dark" size="small">
+            {projectList.storyLabel}
+          </Button>
+        </p>
+      </div>
+    </article>
+  );
+}
