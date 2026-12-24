@@ -58,6 +58,8 @@
   --text-display--line-height: 1.12;
   --text-display--letter-spacing: -0.025em;
 
+  --spacing-navbar: 5.5rem;
+
   --background-image-hero: radial-gradient(
     75% 95% at 66% 38%,
     #fafafb 0%,
@@ -79,6 +81,11 @@
 }
 
 @layer base {
+  /* Tujuan tautan dan fokus keyboard tidak tertutup navbar yang menempel. */
+  html {
+    scroll-padding-top: var(--spacing-navbar);
+  }
+
   body {
     overflow-x: clip;
     background-color: var(--color-mist);

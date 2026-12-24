@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp-url";
 import { AssistantMessage } from "./assistant-message";
-import { ChatIcon } from "./chat-icon";
+import { PhoneIcon } from "./phone-icon";
 
 interface AssistantPanelProps {
   id: string;
@@ -38,18 +38,16 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
     scrollRef.current?.scrollTo({ top: (lastQuestionRef.current?.offsetTop ?? 0) - 16 });
   }, [history.length]);
 
+  // Latarnya gelap supaya jendela ini beda dari halaman yang kebanyakan putih dan abu-abu.
   return (
     <div
       id={id}
       role="dialog"
       aria-labelledby={titleId}
-      className="fixed inset-x-4 bottom-23 z-20 flex h-[min(560px,calc(100dvh-148px))] flex-col border border-t-3 border-line-panel border-t-brand bg-white tablet:right-6 tablet:bottom-25 tablet:left-auto tablet:w-96"
+      className="fixed inset-x-4 bottom-23 z-20 flex h-[min(560px,calc(100dvh-148px))] flex-col border border-t-3 border-line-dark border-t-brand bg-graphite text-white scheme-dark tablet:right-6 tablet:bottom-25 tablet:left-auto tablet:w-96"
     >
       <div
-        className={cn(
-          "flex h-18 flex-none items-center gap-3 bg-ink px-4 text-white",
-          hasRobot && "pl-25",
-        )}
+        className={cn("flex h-18 flex-none items-center gap-3 bg-ink px-4", hasRobot && "pl-25")}
       >
         {!hasRobot && (
           <ServiceIcon service="consultation" className="size-8 flex-none text-brand-bright" />
@@ -86,7 +84,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm bg-brand px-4 text-[15px] font-semibold text-white no-underline"
                   >
-                    <ChatIcon className="size-5 flex-none" />
+                    <PhoneIcon className="size-5 flex-none" />
                     {assistant.adminAction}
                   </a>
                 )}
@@ -105,7 +103,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
               ref={index === 0 ? firstOptionRef : undefined}
               type="button"
               onClick={() => onAsk(topicId)}
-              className="min-h-11 rounded-sm border-[1.5px] border-field px-3.5 py-2 text-left text-[15px] leading-[1.4] font-medium hover:border-ink hover:bg-mist-light"
+              className="min-h-11 rounded-sm border-[1.5px] border-line-panel px-3.5 py-2 text-left text-[15px] leading-[1.4] font-medium hover:border-white hover:bg-graphite-light"
             >
               {assistantTopics[topicId].question}
             </button>
@@ -113,12 +111,12 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-line-panel px-4 py-2 text-[15px] font-semibold">
+      <div className="flex items-center justify-between gap-4 border-t border-line-dark px-4 py-2 text-[15px] font-semibold">
         <button
           type="button"
           onClick={onReset}
           disabled={!history.length}
-          className="min-h-11 disabled:cursor-default disabled:text-subtle"
+          className="min-h-11 disabled:cursor-default disabled:text-muted-dark/60"
         >
           {assistant.menuLabel}
         </button>
@@ -126,9 +124,9 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
           href={adminUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 text-brand-text no-underline"
+          className="inline-flex min-h-11 items-center gap-2 no-underline"
         >
-          <ChatIcon className="size-5 flex-none" />
+          <PhoneIcon className="size-5 flex-none" />
           {assistant.adminLabel}
         </a>
       </div>
