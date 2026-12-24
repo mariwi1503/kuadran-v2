@@ -53,9 +53,9 @@ export function Assistant() {
   const closedMode = hasBubble ? "greeting" : "resting";
   const openMode = isBusy ? "busy" : "awake";
 
-  // Muncul setelah hero lewat. Halaman tanpa hero memakai navbar sebagai patokan.
+  // Muncul setelah hero lewat. Halaman tanpa hero memakai judulnya sebagai patokan.
   useEffect(() => {
-    const target = document.querySelector("[data-hero]") ?? document.querySelector("header");
+    const target = document.querySelector("[data-hero]") ?? document.querySelector("main h1");
     if (!target) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry) return;

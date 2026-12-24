@@ -14,7 +14,7 @@ export function ServicePicks({ highlightedIndex, onChoose, onRelease }: ServiceP
     <div
       role="group"
       aria-label="Layanan utama"
-      className="relative z-2 grid grid-cols-2 bg-white tablet:grid-cols-4"
+      className="relative z-2 grid grid-cols-2 bg-graphite text-white tablet:grid-cols-4"
     >
       {quadrantServices.map((service, index) => (
         <Link
@@ -26,7 +26,7 @@ export function ServicePicks({ highlightedIndex, onChoose, onRelease }: ServiceP
           onBlur={onRelease}
           className={cn(
             "flex min-h-18 items-center gap-3 px-3.5 py-3 transition-colors duration-250 tablet:min-h-21 tablet:px-4 desktop:min-h-27 desktop:gap-4 desktop:px-6 desktop:py-4.5",
-            highlightedIndex === index && "bg-brand text-white",
+            highlightedIndex === index && "bg-brand",
           )}
         >
           <ServiceIcon

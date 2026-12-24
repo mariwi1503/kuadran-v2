@@ -13,7 +13,7 @@ export function AssistantMessage({ value, isUser = false }: AssistantMessageProp
     <p
       className={cn(
         "max-w-[88%] rounded-sm px-3.5 py-2.5 text-[15px] leading-[1.5]",
-        isUser ? "justify-self-end bg-ink text-white" : "justify-self-start bg-mist-light",
+        isUser ? "justify-self-end bg-white text-ink" : "justify-self-start bg-graphite-light",
       )}
     >
       {isUser && <span className="sr-only">{assistant.userLabel} </span>}

@@ -47,12 +47,12 @@ export function MobileMenu({ pathname }: { pathname: string }) {
       >
         <MenuIcon isOpen={isOpen} />
       </button>
-      {/* Smartphone: mendorong isi halaman. Tablet: turun menutupi hero. */}
+      {/* Turun menutupi isi halaman, dan bisa digulir sendiri kalau layarnya pendek. */}
       <div
         id={menuId}
         hidden={!isOpen}
         onKeyDown={handleKeyDown}
-        className="w-full text-base font-medium tablet:absolute tablet:inset-x-0 tablet:top-full tablet:border-b-3 tablet:border-brand tablet:bg-white tablet:px-6 tablet:pb-6 nav:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--spacing-navbar))] overflow-y-auto overscroll-contain border-b-3 border-brand bg-white px-6 pb-6 text-base font-medium nav:hidden"
       >
         <NavLink {...home} pathname={pathname} onClick={close} className={row} />
         <div className="border-t border-line">
