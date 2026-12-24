@@ -26,8 +26,8 @@ export function LeadProject({ project }: { project: Project }) {
           <span className="font-semibold">{getCategoryName(service)}</span>
           <span className="text-muted">{client}</span>
         </p>
-        <h2 className="mt-2 text-[30px] leading-[1.3] font-semibold">{title}</h2>
-        <p className="mt-3 text-lg leading-[1.6]">{description}</p>
+        <h2 className="mt-2 text-title-lg leading-[1.3] font-semibold">{title}</h2>
+        <p className="mt-3 text-body leading-[1.6]">{description}</p>
         <CaseResult {...result} variant="lead" />
         <p className="mt-6">
           <Button href={href} variant="dark" size="small">

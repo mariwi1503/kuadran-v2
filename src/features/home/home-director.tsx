@@ -20,7 +20,7 @@ export function HomeDirector() {
         </p>
       }
     >
-      <p className="max-w-155 text-[19px]">{homeDirector.message}</p>
+      <p className="max-w-155 text-lead">{homeDirector.message}</p>
     </DirectorSection>
   );
 }

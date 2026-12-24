@@ -19,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="font-semibold">{getCategoryName(service)}</span>
         <span className="text-muted">{client}</span>
       </p>
-      <h2 className="mt-2 text-2xl leading-[1.3] font-semibold">{title}</h2>
+      <h2 className="mt-2 text-title leading-[1.3] font-semibold">{title}</h2>
       <p className="mt-2.5 max-w-[540px]">{description}</p>
       <CaseResult {...result} variant="card" />
     </article>

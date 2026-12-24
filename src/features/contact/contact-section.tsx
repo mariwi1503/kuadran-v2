@@ -30,8 +30,8 @@ export function ContactSection({
       <Container className="grid items-start gap-x-18 gap-y-12 desktop:grid-cols-2">
         <div>
           <Heading size="display">{title}</Heading>
-          <p className="mt-6 max-w-115 text-[19px]">{inquiryIntro.description}</p>
-          <div className="mt-8 flex flex-col items-start gap-1.5 text-xl font-semibold">
+          <p className="mt-6 max-w-115 text-lead">{inquiryIntro.description}</p>
+          <div className="mt-8 flex flex-col items-start gap-1.5 text-title font-semibold">
             <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>
             <TextLink href={`tel:${site.whatsapp.replaceAll(" ", "")}`}>{site.whatsapp}</TextLink>
           </div>

@@ -105,7 +105,7 @@ export function Assistant() {
         onFocus={(event) => setIsNoticed(event.currentTarget.matches(":focus-visible"))}
         onBlur={() => setIsNoticed(false)}
         className={cn(
-          "fixed right-4 bottom-4 z-21 inline-flex items-center justify-center gap-2 rounded-[28px] text-[15px] font-semibold tablet:right-6 tablet:text-base",
+          "fixed right-4 bottom-4 z-21 inline-flex items-center justify-center gap-2 rounded-[28px] text-note font-semibold tablet:right-6 tablet:text-base",
           isOpen &&
             "min-h-12 border-2 border-white bg-brand px-4.5 text-white tablet:bottom-6 tablet:min-h-15 tablet:gap-2.5 tablet:px-5.5",
           !isOpen && "size-14 border-2 border-white bg-ink text-white",
@@ -127,7 +127,7 @@ export function Assistant() {
             <span className="sr-only">{assistant.name}.</span>
             <span
               className={cn(
-                "pointer-events-none absolute right-full mr-2 w-max max-w-46 rounded-lg border border-line bg-white px-3 py-2 text-left text-[15px] leading-tight text-ink transition-opacity tablet:max-w-none",
+                "pointer-events-none absolute right-full mr-2 w-max max-w-46 rounded-lg border border-line bg-white px-3 py-2 text-left text-note leading-tight text-ink transition-opacity tablet:max-w-none",
                 !hasBubble && "opacity-0",
               )}
             >

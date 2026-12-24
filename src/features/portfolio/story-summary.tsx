@@ -15,7 +15,7 @@ export function StorySummary({ problem, solution }: Pick<ProjectStory, "problem"
       <div className="grid gap-20">
         {parts.map(({ title, paragraphs }) => (
           <Split key={title} gap="tight" aside={<Heading>{title}</Heading>}>
-            <div className="grid gap-4.5 text-xl leading-[1.6]">
+            <div className="grid gap-4.5 text-lead leading-[1.6]">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

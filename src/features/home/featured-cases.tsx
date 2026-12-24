@@ -35,10 +35,8 @@ export function FeaturedCases() {
         />
         <div>
           <p className="text-muted">{lead.client}</p>
-          <h3 className="mt-1.5 text-2xl leading-[1.3] font-semibold tablet:text-[28px] tablet:leading-[1.3]">
-            {lead.title}
-          </h3>
-          <p className="mt-3.5 text-lg leading-[1.6]">{homeCases.lead.description}</p>
+          <h3 className="mt-1.5 text-title-lg leading-[1.3] font-semibold">{lead.title}</h3>
+          <p className="mt-3.5 text-body leading-[1.6]">{homeCases.lead.description}</p>
           <CaseResult {...lead.result} />
         </div>
       </article>
@@ -52,7 +50,7 @@ export function FeaturedCases() {
               className="h-auto w-full"
             />
             <p className="mt-6.5 text-muted">{project.client}</p>
-            <h3 className="mt-1.5 text-2xl leading-[1.3] font-semibold">{project.title}</h3>
+            <h3 className="mt-1.5 text-title leading-[1.3] font-semibold">{project.title}</h3>
             <CaseResult {...project.result} />
           </article>
         ))}

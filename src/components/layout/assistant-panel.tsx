@@ -53,10 +53,10 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
           <ServiceIcon service="consultation" className="size-8 flex-none text-brand-bright" />
         )}
         <div className="leading-[1.35]">
-          <h2 id={titleId} className="text-lg leading-[1.35] font-semibold">
+          <h2 id={titleId} className="text-lead leading-[1.35] font-semibold">
             {assistant.name}
           </h2>
-          <p className="text-sm leading-[1.35] text-muted-dark">{assistant.note}</p>
+          <p className="text-note leading-[1.35] text-muted-dark">{assistant.note}</p>
         </div>
       </div>
 
@@ -82,7 +82,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
                     href={adminUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm bg-brand px-4 text-[15px] font-semibold text-white no-underline"
+                    className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-sm bg-brand px-4 text-note font-semibold text-white no-underline"
                   >
                     <PhoneIcon className="size-5 flex-none" />
                     {assistant.adminAction}
@@ -103,7 +103,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
               ref={index === 0 ? firstOptionRef : undefined}
               type="button"
               onClick={() => onAsk(topicId)}
-              className="min-h-11 rounded-sm border-[1.5px] border-line-panel px-3.5 py-2 text-left text-[15px] leading-[1.4] font-medium hover:border-white hover:bg-graphite-light"
+              className="min-h-11 rounded-sm bg-mist px-3.5 py-2 text-left text-note leading-[1.4] font-medium text-ink hover:bg-white"
             >
               {assistantTopics[topicId].question}
             </button>
@@ -111,7 +111,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-line-dark px-4 py-2 text-[15px] font-semibold">
+      <div className="flex items-center justify-between gap-4 border-t border-line-dark px-4 py-2 text-note font-semibold">
         <button
           type="button"
           onClick={onReset}

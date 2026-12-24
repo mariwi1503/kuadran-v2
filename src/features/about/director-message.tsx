@@ -8,7 +8,7 @@ export function DirectorMessage() {
       variant="full"
       heading={<Heading className="mb-8">{aboutDirector.title}</Heading>}
     >
-      <div className="grid max-w-155 gap-4.5 text-[19px]">
+      <div className="grid max-w-155 gap-4.5 text-lead">
         {aboutDirector.message.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

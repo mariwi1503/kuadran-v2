@@ -15,8 +15,8 @@ const sizes = {
   block: "min-h-13 w-full px-5.5",
   regular: "min-h-12 px-6 text-base",
   small: "min-h-13 px-6",
-  medium: "min-h-13.5 px-6.5 text-[17px]",
-  large: "min-h-14 px-7 text-[17px]",
+  medium: "min-h-13.5 px-6.5 text-body",
+  large: "min-h-14 px-7 text-body",
 } as const;
 
 interface ButtonStyle {

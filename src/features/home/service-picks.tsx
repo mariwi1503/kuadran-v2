@@ -34,10 +34,10 @@ export function ServicePicks({ highlightedIndex, onChoose, onRelease }: ServiceP
             className="size-9 flex-none tablet:size-7.5 desktop:size-9"
           />
           <span className="flex flex-col">
-            <span className="text-base leading-[1.3] font-semibold desktop:text-lg desktop:leading-[1.3]">
+            <span className="text-base leading-[1.3] font-semibold desktop:text-body">
               {service.name}
             </span>
-            <span className="hidden text-sm leading-[1.4] desktop:block">{service.tagline}</span>
+            <span className="hidden text-note leading-[1.4] desktop:block">{service.tagline}</span>
           </span>
         </Link>
       ))}

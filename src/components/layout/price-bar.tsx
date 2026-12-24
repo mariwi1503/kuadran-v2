@@ -13,7 +13,7 @@ export function PriceBar() {
     <aside>
       <Link
         href={websitePackages.href}
-        className="flex min-h-11.5 flex-wrap items-center justify-center gap-x-4.5 bg-brand px-6 py-2 text-center text-[15px] leading-[1.4] text-white hover:bg-brand-dark tablet:text-base"
+        className="flex min-h-11.5 flex-wrap items-center justify-center gap-x-4.5 bg-brand px-6 py-2 text-center text-note leading-[1.4] text-white hover:bg-brand-dark tablet:text-base"
       >
         <span>
           Website mulai{" "}

@@ -10,10 +10,10 @@ export function WebsitePromo() {
     <Section tone="brand" spacing="strip">
       <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-5.5">
         <div className="flex-[1_1_280px]">
-          <Heading size="band">
+          <Heading size="statement">
             {homePromo.title} {formatPrice(websitePackages.startingPrice)}
           </Heading>
-          <p className="mt-2.5 text-[19px]">{homePromo.description}</p>
+          <p className="mt-2.5 text-lead">{homePromo.description}</p>
         </div>
         <Button href={websitePackages.href} variant="inverse">
           {homePromo.actionLabel}

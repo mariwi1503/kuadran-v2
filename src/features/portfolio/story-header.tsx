@@ -36,7 +36,7 @@ export function StoryHeader({ project, story }: StoryHeaderProps) {
           {facts.map(([label, value]) => (
             <div key={label} className="border-t-2 border-ink pt-4">
               <dt className="text-muted">{label}</dt>
-              <dd className="mt-0.5 text-xl leading-[1.35] font-semibold">{value}</dd>
+              <dd className="mt-0.5 text-title leading-[1.35] font-semibold">{value}</dd>
             </div>
           ))}
         </dl>

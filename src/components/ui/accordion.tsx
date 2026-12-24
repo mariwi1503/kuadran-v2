@@ -9,7 +9,7 @@ interface AccordionProps {
 export function Accordion({ title, children, defaultOpen = false }: AccordionProps) {
   return (
     <details open={defaultOpen} className="group border-t border-line-strong">
-      <summary className="flex min-h-19 cursor-pointer list-none items-center justify-between gap-6 text-lg leading-[1.35] font-semibold tablet:text-[21px] [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-19 cursor-pointer list-none items-center justify-between gap-6 text-lead leading-[1.35] font-semibold tablet:text-title [&::-webkit-details-marker]:hidden">
         <span>{title}</span>
         <svg
           aria-hidden="true"
@@ -19,9 +19,7 @@ export function Accordion({ title, children, defaultOpen = false }: AccordionPro
           <path d="M10 2v16M2 10h16" stroke="currentColor" strokeWidth="2.5" fill="none" />
         </svg>
       </summary>
-      <p className="pb-7 text-[17px] leading-[1.6] tablet:pr-11 tablet:text-lg tablet:leading-[1.6]">
-        {children}
-      </p>
+      <p className="pb-7 text-body leading-[1.6] tablet:pr-11">{children}</p>
     </details>
   );
 }

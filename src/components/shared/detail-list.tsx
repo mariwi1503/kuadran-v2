@@ -11,11 +11,13 @@ interface DetailListProps {
   labelWidth?: keyof typeof labelWidths;
 }
 
-/** Daftar keterangan dan nilainya. Data yang belum ada ditandai garis putus-putus. */
+/** Daftar keterangan dan nilainya. Baris yang datanya belum ada tidak ditampilkan. */
 export function DetailList({ items, labelWidth = "regular" }: DetailListProps) {
+  const visibleItems = items.filter((item) => !item.isPending);
+
   return (
-    <dl className="border-b border-line-strong text-[19px]">
-      {items.map((item) => (
+    <dl className="border-b border-line-strong text-lead">
+      {visibleItems.map((item) => (
         <div
           key={item.label}
           className={cn(
@@ -24,13 +26,7 @@ export function DetailList({ items, labelWidth = "regular" }: DetailListProps) {
           )}
         >
           <dt className="font-semibold">{item.label}</dt>
-          <dd>
-            {item.isPending ? (
-              <span className="border-b-2 border-dashed border-field">{item.value}</span>
-            ) : (
-              item.value
-            )}
-          </dd>
+          <dd>{item.value}</dd>
         </div>
       ))}
     </dl>

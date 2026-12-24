@@ -14,7 +14,7 @@ export function HomeHero() {
         <h1 className="max-w-[10.6em] font-heading text-[clamp(26px,8.8vw,48px)] leading-[1.1] font-medium tracking-[-0.025em] tablet:text-[5.1vw] desktop:text-[clamp(34px,4.5vw,66px)]">
           {title}
         </h1>
-        <p className="mt-5 max-w-115 text-[17px] leading-[1.55] tablet:mt-7 tablet:max-w-[39vw] tablet:text-lg tablet:leading-[1.55] desktop:max-w-115 desktop:text-[19px]">
+        <p className="mt-5 max-w-115 text-lead leading-[1.55] tablet:mt-7 tablet:max-w-[39vw] desktop:max-w-115">
           {site.description}
         </p>
         <HeroActions className="mt-9">

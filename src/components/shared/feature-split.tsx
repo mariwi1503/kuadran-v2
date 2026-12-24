@@ -19,7 +19,7 @@ export function FeatureSplit({ title, illustration, items }: FeatureSplitProps) 
         <div className="border-b border-line-dark">
           {items.map((item) => (
             <div key={item.title} className="border-t border-line-dark py-5">
-              <h3 className="text-[21px] leading-[1.3] font-semibold">{item.title}</h3>
+              <h3 className="text-title leading-[1.3] font-semibold">{item.title}</h3>
               <p className="mt-1.5 text-soft-dark">{item.description}</p>
             </div>
           ))}

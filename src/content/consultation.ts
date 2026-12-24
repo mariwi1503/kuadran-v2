@@ -1,7 +1,7 @@
 import { websitePackages } from "./packages";
 import type { ProjectSlug } from "./projects";
 import { appServices, consultation } from "./services";
-import type { CaseStudy, Faq, Feature, NavLink } from "./types";
+import type { CaseStudy, Faq, Feature, NavLink, SampleFlag } from "./types";
 
 const [desktop, web, mobile, custom] = appServices;
 
@@ -73,6 +73,8 @@ export const consultationWork = {
 
 export const consultationResults = {
   title: "Yang Anda dapatkan dari konsultasi",
+  isSample: true,
+  sampleNote: "Daftar contoh. Akan disesuaikan dengan layanan konsultasi Kuadran.",
   items: [
     { title: "Peta alur kerja", description: "Gambaran proses Anda saat ini" },
     { title: "Daftar kendala", description: "Diurutkan dari yang paling merugikan" },
@@ -81,7 +83,11 @@ export const consultationResults = {
     { title: "Perkiraan biaya", description: "Rentang anggaran untuk setiap tahap" },
     { title: "Perkiraan waktu", description: "Kapan tiap bagian bisa mulai dipakai" },
   ],
-} as const satisfies { title: string; items: readonly Feature[] };
+} as const satisfies SampleFlag & {
+  title: string;
+  sampleNote: string;
+  items: readonly Feature[];
+};
 
 export const consultationSteps = {
   title: "Konsultasi gratis untuk semua pelanggan",
@@ -125,7 +131,7 @@ export const consultationFaq = {
     {
       question: "Saya sudah punya tim IT. Apakah tetap berguna?",
       answer:
-        "Bisa. Kami bekerja bersama tim Anda, misalnya untuk menilai sistem lama atau menyusun rencana pengembangan.",
+        "Ya. Kami bekerja bersama tim Anda, misalnya untuk menilai sistem lama atau menyusun rencana pengembangan.",
     },
   ],
 } as const satisfies { title: string; items: readonly Faq[] };

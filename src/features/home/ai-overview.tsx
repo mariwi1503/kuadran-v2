@@ -12,7 +12,7 @@ export function AiOverview() {
         aside={
           <>
             <Heading>{homeAi.title}</Heading>
-            <p className="mt-4.5 max-w-120 text-[19px]">{homeAi.description}</p>
+            <p className="mt-4.5 max-w-120 text-lead">{homeAi.description}</p>
             <p className="mt-5">
               <TextLink href={aiService.href} className="font-semibold">
                 {homeAi.actionLabel}
@@ -24,7 +24,7 @@ export function AiOverview() {
         <div className="border-b border-line-strong">
           {homeAi.items.map((item) => (
             <div key={item.title} className="border-t border-line-strong py-5">
-              <h3 className="text-[21px] leading-[1.45] font-semibold">{item.title}</h3>
+              <h3 className="text-title leading-[1.45] font-semibold">{item.title}</h3>
               <p className="mt-1 text-muted">{item.description}</p>
             </div>
           ))}

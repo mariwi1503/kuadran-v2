@@ -9,13 +9,13 @@ export function ConsultationCard() {
   return (
     <div className="flex flex-col justify-between gap-10 bg-brand px-6 py-7 tablet:p-10">
       <div>
-        <h3 className="font-heading text-[32px] leading-[1.2] font-medium">
+        <h3 className="font-heading text-title-lg leading-[1.2] font-medium">
           <Link href={consultation.href} className="underline decoration-2 underline-offset-[7px]">
             {consultation.name}
           </Link>
         </h3>
-        <p className="mt-4.5 text-[19px]">{description}</p>
-        <ul className="mt-6 grid list-disc gap-2.5 pl-5 text-lg leading-[1.45]">
+        <p className="mt-4.5 text-lead">{description}</p>
+        <ul className="mt-6 grid list-disc gap-2.5 pl-5 text-body leading-[1.45]">
           {points.map((point) => (
             <li key={point}>{point}</li>
           ))}

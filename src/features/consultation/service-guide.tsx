@@ -11,19 +11,19 @@ export function ServiceGuide() {
   return (
     <Section spacing="spacious">
       <Heading className="max-w-[900px]">{title}</Heading>
-      <p className="mt-4.5 mb-11 max-w-[760px] text-[19px]">{description}</p>
+      <p className="mt-4.5 mb-11 max-w-[760px] text-lead">{description}</p>
       <div className="border-b border-line-strong">
         {items.map((item) => (
           <div
             key={item.situation}
             className="grid items-center gap-x-12 gap-y-2 border-t border-line-strong py-5.5 tablet:grid-cols-[7fr_5fr]"
           >
-            <p className="text-[21px] leading-[1.45]">{item.situation}</p>
+            <p className="text-lead leading-[1.45] desktop:text-title">{item.situation}</p>
             <p>
               <TextLink
                 href={item.answer.href}
                 className={cn(
-                  "text-[21px] font-semibold",
+                  "text-lead font-semibold desktop:text-title",
                   "isUndecided" in item && "text-brand-text",
                 )}
               >

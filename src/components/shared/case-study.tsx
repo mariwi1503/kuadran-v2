@@ -34,7 +34,7 @@ export function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
         />
         <div>
           <p className="text-muted">{project.client}</p>
-          <h3 className="mt-1.5 mb-5.5 text-2xl leading-[1.3] font-semibold tablet:text-[28px] tablet:leading-[1.3]">
+          <h3 className="mt-1.5 mb-5.5 text-title-lg leading-[1.3] font-semibold">
             {project.title}
           </h3>
           <dl className="border-b border-line-panel">

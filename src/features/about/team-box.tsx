@@ -16,7 +16,7 @@ export function TeamBox({ children, tone = "light" }: TeamBoxProps) {
   return (
     <div
       className={cn(
-        "flex min-h-15 items-center rounded-sm px-4.5 py-3 text-lg leading-[1.3] font-semibold tablet:min-h-21 tablet:justify-center tablet:px-3 tablet:text-center tablet:text-base desktop:px-4.5 desktop:text-lg",
+        "flex min-h-15 items-center rounded-sm px-4.5 py-3 text-body leading-[1.3] font-semibold tablet:min-h-21 tablet:justify-center tablet:px-3 tablet:text-center tablet:text-base desktop:px-4.5 desktop:text-body",
         tones[tone],
       )}
     >

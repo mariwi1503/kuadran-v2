@@ -25,7 +25,7 @@ export function FeatureGrid({ items, tone = "light" }: FeatureGridProps) {
         >
           <h3
             className={cn(
-              "text-[23px] leading-[1.3] font-semibold",
+              "text-title leading-[1.3] font-semibold",
               item.isHighlighted && "text-brand-text",
             )}
           >

@@ -55,7 +55,7 @@ export const homeServices = {
     },
     web: {
       description: "Dibuka dari mana saja lewat browser",
-      examples: "Contoh: dasbor laporan, portal pelanggan, layanan daring",
+      examples: "Contoh: dasbor laporan, portal pelanggan, layanan online",
     },
     mobile: {
       description: "Untuk pelanggan dan tim lapangan",
@@ -73,9 +73,8 @@ export const homeServices = {
 } as const;
 
 export const homeAi = {
-  title: "Aplikasi yang ikut membantu pekerjaan Anda",
-  description:
-    "Kami membangun aplikasi berbasis AI, atau menambahkan AI ke sistem yang sudah Anda pakai.",
+  title: "AI untuk pekerjaan yang berulang",
+  description: "Dibangun sebagai aplikasi baru, atau ditambahkan ke sistem yang sudah Anda pakai.",
   actionLabel: "Selengkapnya tentang AI App",
   items: [
     {

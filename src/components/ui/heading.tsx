@@ -4,7 +4,6 @@ import { cn } from "@/lib/cn";
 const sizes = {
   section: "text-section",
   statement: "text-statement",
-  band: "text-band",
   minor: "text-minor",
   display: "text-display",
 } as const;

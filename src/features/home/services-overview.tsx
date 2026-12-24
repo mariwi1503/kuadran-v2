@@ -16,7 +16,7 @@ export function ServicesOverview() {
             const { description, examples } = homeServices.apps[service.id];
             return (
               <div key={service.id} className="border-t border-line-dark py-6.25">
-                <h3 className="text-[26px] leading-[1.25] font-semibold">
+                <h3 className="text-title-lg leading-[1.25] font-semibold">
                   <Link
                     href={service.href}
                     className="underline decoration-1 underline-offset-[6px]"
@@ -24,7 +24,7 @@ export function ServicesOverview() {
                     {service.name}
                   </Link>
                 </h3>
-                <p className="mt-1.5 text-lg leading-[1.6]">{description}</p>
+                <p className="mt-1.5 text-body leading-[1.6]">{description}</p>
                 <p className="mt-0.5 text-muted-dark">{examples}</p>
               </div>
             );

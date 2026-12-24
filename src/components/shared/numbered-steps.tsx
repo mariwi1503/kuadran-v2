@@ -19,11 +19,11 @@ export function NumberedSteps({ items, columns }: NumberedStepsProps) {
         <li key={item.title} className="border-t-2 border-white pt-6">
           <span
             aria-hidden="true"
-            className="block font-heading text-[44px] leading-none font-medium"
+            className="block font-heading text-figure-lg leading-none font-medium"
           >
             {index + 1}
           </span>
-          <h3 className="mt-5 text-[23px] leading-[1.3] font-semibold">{item.title}</h3>
+          <h3 className="mt-5 text-title leading-[1.3] font-semibold">{item.title}</h3>
           <p className="mt-1.5">{item.description}</p>
         </li>
       ))}

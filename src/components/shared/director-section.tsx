@@ -36,7 +36,7 @@ export function DirectorSection({
           {heading}
           {children}
           <p className={variants[variant].name}>
-            <strong className="block text-[19px] font-semibold">{director.name}</strong>
+            <strong className="block text-lead font-semibold">{director.name}</strong>
             {director.role}
           </p>
           {action}

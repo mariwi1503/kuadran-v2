@@ -9,8 +9,8 @@ export function StoryResults({ results }: Pick<ProjectStory, "results">) {
       <Heading>{storyTexts.resultsTitle}</Heading>
       <div className="mt-13 grid gap-x-10 gap-y-8 tablet:grid-cols-3">
         {results.map(({ value, label }) => (
-          <p key={value} className="border-t-2 border-white pt-6 text-[19px]">
-            <strong className="mb-2 block font-heading text-[clamp(24px,2.4vw,34px)] leading-[1.2] font-medium">
+          <p key={value} className="border-t-2 border-white pt-6 text-lead">
+            <strong className="mb-2 block font-heading text-figure leading-[1.2] font-medium">
               {value}
             </strong>
             {label}

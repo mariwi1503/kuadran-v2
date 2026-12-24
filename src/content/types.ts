@@ -19,6 +19,7 @@ export interface Site {
   description: string;
   address: readonly string[];
   email: string;
+  homeTitle: string;
   /** Penerima isian formulir. Boleh berbeda dari email yang ditampilkan. */
   inquiryEmail: string;
   whatsapp: string;
@@ -143,7 +144,7 @@ export interface WebsitePackage {
 export interface DetailItem {
   label: string;
   value: string;
-  /** Datanya belum ada, dan di halaman ditandai garis putus-putus. */
+  /** Datanya belum ada, jadi barisnya belum ditampilkan. Hapus setelah nilainya diisi. */
   isPending?: boolean;
 }
 

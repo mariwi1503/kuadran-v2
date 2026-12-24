@@ -10,10 +10,10 @@ export function CompanyValues() {
         {aboutValues.items.map((item) => (
           <div key={item.title} className="border-t-2 border-white pt-6">
             {/* Mengecil di bawah 808px supaya "Menghubungkan" muat di kolomnya. */}
-            <h3 className="font-heading text-[28px] leading-[1.25] font-medium tablet:text-[clamp(18px,2.6vw,21px)] desktop:text-[28px]">
+            <h3 className="font-heading text-title-lg leading-[1.25] font-medium tablet:text-title desktop:text-title-lg">
               {item.title}
             </h3>
-            <p className="mt-3.5 text-[19px]">{item.description}</p>
+            <p className="mt-3.5 text-lead">{item.description}</p>
           </div>
         ))}
       </div>

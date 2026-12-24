@@ -9,7 +9,7 @@ export function VisionMission() {
         {visionMission.map((item) => (
           <div key={item.title}>
             <Heading className="text-brand-text">{item.title}</Heading>
-            <p className="mt-5.5 text-2xl leading-[1.5]">{item.description}</p>
+            <p className="mt-5.5 text-title leading-[1.5]">{item.description}</p>
           </div>
         ))}
       </div>

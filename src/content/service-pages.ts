@@ -11,6 +11,9 @@ export const servicePageTexts = {
   objectLabel: (name: string) => `Gambaran 3D ${name}`,
   signsTitle: (name: string) => `Kapan ${name} cocok untuk Anda`,
   productsTitle: "Yang bisa kami buatkan",
+  /** Daftar kemampuan dan jawaban layanan belum dipastikan. Hapus isSample setelah disetujui. */
+  isSample: true,
+  sampleNote: "Daftar ini dan jawaban tanya jawab di bawah masih contoh.",
   faqTitle: (name: string) => `Pertanyaan tentang ${name}`,
   contactTitle: (name: string) => `Bahas ${name} Anda bersama kami`,
 } as const;
@@ -72,7 +75,7 @@ export const servicePages = {
       {
         question: "Apakah hanya untuk Windows?",
         answer:
-          "Umumnya kami membuatnya untuk Windows, karena paling banyak dipakai di kantor. Kebutuhan sistem operasi lain kita bahas saat konsultasi.",
+          "Umumnya kami membuatnya untuk Windows, karena paling banyak dipakai di kantor. Kebutuhan sistem operasi lain kami bahas saat konsultasi.",
       },
       {
         question: "Bisakah nanti ditambah aplikasi web atau mobile?",
@@ -116,7 +119,7 @@ export const servicePages = {
     products: [
       { title: "Dasbor laporan", description: "Angka penting terlihat dalam satu halaman" },
       { title: "Portal pelanggan", description: "Pesanan, tagihan, dan riwayat" },
-      { title: "Layanan publik daring", description: "Pendaftaran, unggah berkas, dan antrean" },
+      { title: "Layanan publik online", description: "Pendaftaran, unggah berkas, dan antrean" },
       { title: "Toko online", description: "Katalog, keranjang, dan pembayaran" },
       { title: "Sistem informasi perusahaan", description: "Data karyawan, aset, dan dokumen" },
       { title: "Pemesanan dan jadwal", description: "Reservasi ruang, layanan, atau tenaga" },
@@ -125,7 +128,7 @@ export const servicePages = {
       slug: "layanan-daring",
       problem: "Warga harus datang dan mengantre hanya untuk menyerahkan berkas.",
       solution:
-        "Layanan daring untuk mengisi data, mengunggah berkas, dan mengambil nomor antrean.",
+        "Layanan online untuk mengisi data, mengunggah berkas, dan mengambil nomor antrean.",
     },
     faq: [
       {

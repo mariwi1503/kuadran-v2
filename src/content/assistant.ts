@@ -12,7 +12,7 @@ export const assistant = {
   name: "Tanya Kuadran",
   /** Sapaan di balon samping robot. */
   bubble: "Halo! Ada yang bisa kami bantu?",
-  note: "Jawaban otomatis, pilih pertanyaan",
+  note: "Jawaban otomatis",
   greeting: "Halo! Ini asisten otomatis Kuadran Teknologi.",
   logLabel: "Percakapan",
   optionsLabel: "Pilihan pertanyaan",

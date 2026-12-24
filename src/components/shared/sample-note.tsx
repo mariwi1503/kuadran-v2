@@ -16,5 +16,5 @@ interface SampleNoteProps {
 /** Tanda bahwa isi bagian ini belum asli. Hilang sendiri saat isSample di content dihapus. */
 export function SampleNote({ isSample, note, tone = "subtle" }: SampleNoteProps) {
   if (!isSample) return null;
-  return <p className={cn("mt-4 text-[15px]", tones[tone])}>{note}</p>;
+  return <p className={cn("mt-4 text-note", tones[tone])}>{note}</p>;
 }

@@ -14,7 +14,10 @@ export function ServiceSigns({ title, items }: ServiceSignsProps) {
       <Split aside={<Heading>{title}</Heading>}>
         <ul className="border-b border-line-strong">
           {items.map((item) => (
-            <li key={item} className="border-t border-line-strong py-5 text-[21px] leading-[1.45]">
+            <li
+              key={item}
+              className="border-t border-line-strong py-5 text-lead leading-[1.45] desktop:text-title"
+            >
               {item}
             </li>
           ))}

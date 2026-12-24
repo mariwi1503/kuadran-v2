@@ -32,7 +32,7 @@ export function AboutHero() {
           {aboutHero.title}
         </h1>
         <div>
-          <p className="mt-5 max-w-120 text-[17px] leading-[1.55] tablet:mt-4 tablet:max-w-140 tablet:text-lg tablet:leading-[1.55] desktop:mt-1.5 desktop:max-w-120 desktop:text-[19px]">
+          <p className="mt-5 max-w-120 text-lead leading-[1.55] tablet:mt-4 tablet:max-w-140 desktop:mt-1.5 desktop:max-w-120">
             {aboutHero.description}
           </p>
           <div className="pointer-events-auto mt-6.5 tablet:mt-5 desktop:mt-6.5">

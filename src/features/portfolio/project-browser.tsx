@@ -36,7 +36,7 @@ export function ProjectBrowser({ lead, items, note }: ProjectBrowserProps) {
             aria-pressed={active === id}
             onClick={() => setActive(id)}
             className={cn(
-              "min-h-12 rounded-sm border-[1.5px] px-3.75 text-[15px] font-medium tablet:px-5 tablet:text-base",
+              "min-h-12 rounded-sm border-[1.5px] px-3.75 text-note font-medium tablet:px-5 tablet:text-base",
               active === id
                 ? "border-ink bg-ink text-white"
                 : "border-field bg-white hover:border-ink hover:bg-mist-light",

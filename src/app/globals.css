@@ -42,15 +42,24 @@
 
   --container-page: 82rem; /* 1312px */
 
+  /*
+   * Skala huruf menurut peran. Desain memakai 25 ukuran yang berdekatan, jadi di sini
+   * disatukan. text-base (16px) dipakai untuk navigasi, tombol, dan kolom isian.
+   */
+  --text-note: 13px; /* Catatan dan label kecil */
+  --text-body: 15px; /* Sama dengan ukuran dasar body */
+  --text-lead: clamp(18px, 1.35vw, 19px); /* Paragraf pembuka dan keterangan hero */
+  --text-title: clamp(20px, 1.55vw, 22px); /* Judul kartu dan butir */
+  --text-title-lg: clamp(24px, 1.95vw, 28px); /* Judul kartu utama */
+  --text-figure: clamp(28px, 2.65vw, 38px); /* Angka hasil */
+  --text-figure-lg: clamp(40px, 3.6vw, 52px); /* Angka besar dan nomor langkah */
+
   --text-section: clamp(28px, 3.3vw, 46px);
   --text-section--line-height: 1.15;
   --text-section--letter-spacing: -0.02em;
   --text-statement: clamp(26px, 2.8vw, 40px);
   --text-statement--line-height: 1.2;
   --text-statement--letter-spacing: -0.02em;
-  --text-band: clamp(25px, 2.7vw, 38px);
-  --text-band--line-height: 1.2;
-  --text-band--letter-spacing: -0.02em;
   --text-minor: clamp(24px, 2.4vw, 34px);
   --text-minor--line-height: 1.15;
   --text-minor--letter-spacing: -0.02em;

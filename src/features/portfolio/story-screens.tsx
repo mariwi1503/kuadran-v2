@@ -18,7 +18,7 @@ export function StoryScreens({ screens }: Pick<ProjectStory, "screens">) {
               className="aspect-800/446 w-full bg-art-ground object-cover"
             />
             <figcaption className="mt-3.5">
-              <strong className="block text-xl leading-[1.6] font-semibold">{title}</strong>
+              <strong className="block text-title leading-[1.6] font-semibold">{title}</strong>
               {description}
             </figcaption>
           </figure>

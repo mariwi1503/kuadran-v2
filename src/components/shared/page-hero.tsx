@@ -49,7 +49,7 @@ export function PageHero(props: PageHeroProps) {
         >
           {title}
         </h1>
-        <p className="mt-5 max-w-[450px] text-[17px] leading-[1.55] tablet:mt-6.5 tablet:max-w-[39vw] tablet:text-lg tablet:leading-[1.55] desktop:max-w-[450px] desktop:text-[19px]">
+        <p className="mt-5 max-w-[450px] text-lead leading-[1.55] tablet:mt-6.5 tablet:max-w-[39vw] desktop:max-w-[450px]">
           {description}
         </p>
         <HeroActions className="mt-8.5">{actions}</HeroActions>

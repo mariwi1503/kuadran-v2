@@ -12,12 +12,7 @@ export function Problems() {
   return (
     <Section>
       <Heading className="mb-7 max-w-[900px] tablet:mb-13">{title}</Heading>
-      <div
-        className={cn(
-          row,
-          "hidden pb-3.5 text-lg leading-[1.6] font-semibold tablet:grid desktop:text-[17px]",
-        )}
-      >
+      <div className={cn(row, "hidden pb-3.5 text-body leading-[1.6] font-semibold tablet:grid")}>
         <p className="text-muted">{beforeLabel}</p>
         <p className="text-brand-text">{afterLabel}</p>
       </div>
@@ -26,14 +21,14 @@ export function Problems() {
           key={item.before}
           className={cn(
             row,
-            "grid border-t border-line-strong py-5 text-lg leading-[1.45] tablet:py-6.5 desktop:text-[21px] desktop:leading-[1.45]",
+            "grid border-t border-line-strong py-5 text-lead leading-[1.45] tablet:py-6.5 desktop:text-title",
           )}
         >
           <p className="text-muted">{item.before}</p>
           <p className="font-semibold">{item.after}</p>
         </div>
       ))}
-      <p className="border-t border-line-strong pt-7 text-[19px]">
+      <p className="border-t border-line-strong pt-7 text-lead">
         {question}{" "}
         <Link href={action.href} className="font-semibold underline underline-offset-[5px]">
           {action.label}

@@ -140,8 +140,10 @@ export const packagesRenewal = {
   description: "Kami sebutkan sejak awal supaya tidak ada kejutan.",
   items: [
     { label: "Tahun pertama", value: "Domain dan hosting sudah termasuk dalam harga paket" },
-    { label: "Perpanjangan domain", value: "Biaya per tahun, menunggu data", isPending: true },
-    { label: "Perpanjangan hosting", value: "Biaya per tahun, menunggu data", isPending: true },
+    {
+      label: "Perpanjangan domain dan hosting",
+      value: "Dibayar setiap tahun. Besarnya kami sebutkan sebelum Anda memesan",
+    },
     { label: "Biaya pembuatan", value: "Hanya dibayar sekali" },
   ],
 } as const satisfies { title: string; description: string; items: readonly DetailItem[] };

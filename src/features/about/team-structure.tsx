@@ -15,7 +15,7 @@ export function TeamStructure() {
   return (
     <Section id="tim" tone="graphite" spacing="spacious">
       <Heading className="max-w-225">{title}</Heading>
-      <p className="mt-4.5 mb-12 max-w-160 text-[19px] text-soft-dark">{description}</p>
+      <p className="mt-4.5 mb-12 max-w-160 text-lead text-soft-dark">{description}</p>
 
       <div className={`mx-auto ${columnClasses}`}>
         <TeamBox>{board}</TeamBox>

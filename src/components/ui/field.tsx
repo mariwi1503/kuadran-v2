@@ -13,7 +13,7 @@ interface FieldProps {
 export function Field({ id, label, children }: FieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-[15px] font-semibold">
+      <label htmlFor={id} className="mb-1.5 block text-note font-semibold">
         {label}
       </label>
       {children}

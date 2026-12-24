@@ -54,7 +54,7 @@ export function Navbar() {
                 className="h-[clamp(38px,12vw,48px)] w-auto tablet:h-12"
               />
             </Link>
-            <div className="hidden items-center gap-6 text-[15px] font-medium nav:flex desktop:gap-9 desktop:text-base">
+            <div className="hidden items-center gap-6 text-note font-medium nav:flex desktop:gap-9 desktop:text-base">
               <NavLink {...home} pathname={pathname} />
               <ServicesMenu pathname={pathname} />
               <NavLink {...portfolio} pathname={pathname} />

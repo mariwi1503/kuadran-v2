@@ -41,10 +41,6 @@ export const storyTexts = {
   solutionTitle: "Yang kami buat",
   screensTitle: "Tampilan aplikasinya",
   resultsTitle: "Setelah dipakai",
-  testimonial: {
-    title: "Tempat testimoni klien",
-    description: "Diisi kutipan asli beserta nama dan jabatan, setelah klien memberi izin.",
-  },
   question: "Butuh aplikasi seperti ini?",
   serviceAction: (name: string) => `Pelajari layanan ${name}`,
   moreAction: "Lihat proyek lain",

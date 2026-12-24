@@ -19,12 +19,12 @@ export function Process() {
           >
             <span
               aria-hidden="true"
-              className="block font-heading text-[34px] leading-none font-medium tablet:text-[52px] tablet:leading-none"
+              className="block font-heading text-figure-lg leading-none font-medium"
             >
               {index + 1}
             </span>
             <div>
-              <h3 className="mb-2 text-[21px] leading-[1.3] font-semibold tablet:mt-5 desktop:text-2xl desktop:leading-[1.3]">
+              <h3 className="mb-2 text-title leading-[1.3] font-semibold tablet:mt-5">
                 {step.title}
               </h3>
               {step.duration && (
