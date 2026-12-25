@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { homeServices } from "@/content/home";
-import { consultation } from "@/content/services";
+import { getContent } from "@/content/get-content";
 
-export function ConsultationCard() {
+export async function ConsultationCard() {
+  const { consultation, homeServices } = await getContent();
   const { description, points, action } = homeServices.consultation;
 
   return (

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { aboutHero, aboutHeroImage } from "@/content/about";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 import { HeroCanvas } from "@/three/hero-canvas";
 
-export function AboutHero() {
+export async function AboutHero() {
+  const { aboutHero, aboutHeroImage, site } = await getContent();
   const { consultation } = site.nav;
 
   return (

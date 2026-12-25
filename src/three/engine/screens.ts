@@ -1,4 +1,5 @@
 import { CanvasTexture, Mesh, MeshBasicMaterial, ShapeGeometry, SRGBColorSpace } from "three";
+import type { ObjectContext } from "../types";
 import { getFontFamily } from "./painter";
 import type { Painter } from "./painter";
 import { createPainter } from "./painter";
@@ -20,7 +21,7 @@ interface ScreenOptions {
  * Membuat permukaan bergambar. Tulisannya digambar ulang setelah huruf selesai dimuat,
  * karena canvas tidak memperbarui huruf dengan sendirinya.
  */
-export function createScreenFactory(requestRender: () => void) {
+export function createScreenFactory({ requestRender, locale }: ObjectContext) {
   const redraws: (() => void)[] = [];
   let isDisposed = false;
 
@@ -39,7 +40,7 @@ export function createScreenFactory(requestRender: () => void) {
       const scale = resolution / 100;
       context.setTransform(scale, 0, 0, scale, 0, 0);
       context.clearRect(0, 0, width * 100, height * 100);
-      paint(createPainter(context), width * 100, height * 100);
+      paint(createPainter(context, locale), width * 100, height * 100);
       texture.needsUpdate = true;
     };
     redraw();

@@ -16,8 +16,8 @@ function paintApp(painter: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
   fill(0, 0, width, 112, ink);
   box(66, 10, 54, 14, 7, "#000000");
-  text("Halo, Anda", 18, 50, 17, white);
-  text("Mau pesan apa?", 18, 73, 11.5, white, 500);
+  text({ id: "Halo, Anda", en: "Hello there" }, 18, 50, 17, white);
+  text({ id: "Mau pesan apa?", en: "What do you need?" }, 18, 73, 11.5, white, 500);
 
   box(14, 92, width - 28, 34, 8, white);
   context.strokeStyle = mid;
@@ -25,9 +25,14 @@ function paintApp(painter: Painter, width: number, height: number) {
   context.beginPath();
   context.roundRect(14, 92, width - 28, 34, 8);
   context.stroke();
-  text("Cari", 28, 110, 12, muted, 500);
+  text({ id: "Cari", en: "Search" }, 28, 110, 12, muted, 500);
 
-  ["Antar", "Belanja", "Bayar", "Riwayat"].forEach((label, index) => {
+  [
+    { id: "Antar", en: "Deliver" },
+    { id: "Belanja", en: "Shop" },
+    { id: "Bayar", en: "Pay" },
+    { id: "Riwayat", en: "History" },
+  ].forEach((label, index) => {
     const x = 14 + (index % 2) * 82;
     const y = 140 + Math.floor(index / 2) * 74;
     const isActive = index === 0;
@@ -44,8 +49,8 @@ function paintApp(painter: Painter, width: number, height: number) {
 function paintNotification({ fill, text, logo }: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
   logo(27, height / 2, 14);
-  text("Pesanan tiba", 50, 20, 13, ink);
-  text("Baru saja", 50, 39, 11, muted, 500);
+  text({ id: "Pesanan tiba", en: "Order arrived" }, 50, 20, 13, ink);
+  text({ id: "Baru saja", en: "Just now" }, 50, 39, 11, muted, 500);
 }
 
 function createPin(material: Material): Mesh {
@@ -74,9 +79,9 @@ function createPin(material: Material): Mesh {
 }
 
 /** Ponsel dengan notifikasi dan pin lokasi yang memantul. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const body = createSlab({
     width: 2.02,

@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 
 /** Menyambung ContactSection di atasnya: latarnya sama dan garis putih menjadi pemisahnya. */
-export function Footer() {
+export async function Footer() {
+  const { site } = await getContent();
   return (
     <footer className="bg-graphite px-6 pb-25 text-white tablet:pb-21">
       {/* Kolom ketiga melebar seperlunya supaya alamat website tidak terpotong di tablet kecil. */}
@@ -25,7 +26,7 @@ export function Footer() {
           ))}
         </address>
         <p>
-          <strong className="font-semibold">Call center</strong>
+          <strong className="font-semibold">{site.callCenterLabel}</strong>
           <br />
           {site.callCenter}
           <br />

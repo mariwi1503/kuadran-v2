@@ -1,10 +1,11 @@
 import { SampleNote } from "@/components/shared/sample-note";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { homeProcess } from "@/content/home";
+import { getContent } from "@/content/get-content";
 import type { ProcessStep } from "@/content/types";
 
-export function Process() {
+export async function Process() {
+  const { homeProcess } = await getContent();
   const { title, isSample, sampleNote, steps, deliverableLabel } = homeProcess;
 
   return (

@@ -1,21 +1,28 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { websitePackages } from "@/content/packages";
 import type { WebsitePackage } from "@/content/types";
 import { ContactForm } from "./contact-form";
+import type { InquiryContent } from "./inquiry-content";
 
 export type PackageOption = Pick<WebsitePackage, "id" | "name">;
 
+interface PackageContactFormProps {
+  content: InquiryContent;
+  defaultNeed: string;
+  packages: readonly PackageOption[];
+}
+
 /** Formulir yang mengisi nama paket dari alamat, misalnya ?paket=lite. */
-export function PackageContactForm({ packages }: { packages: readonly PackageOption[] }) {
+export function PackageContactForm({ content, defaultNeed, packages }: PackageContactFormProps) {
   const selectedId = useSearchParams().get("paket");
   const selected = packages.find((item) => item.id === selectedId);
 
   return (
     <ContactForm
-      defaultNeed={websitePackages.name}
-      defaultNeedLabel={selected && `${websitePackages.name} ${selected.name}`}
+      content={content}
+      defaultNeed={defaultNeed}
+      defaultNeedLabel={selected && `${defaultNeed} ${selected.name}`}
     />
   );
 }

@@ -24,20 +24,22 @@ Sebelum memakai fitur Next.js atau Tailwind, periksa dokumentasi resmi versi yan
 ```
 src/
 ├── app/                          # Rute saja. page.tsx hanya menyusun section
-│   ├── layout.tsx                # html, huruf, PriceBar, Navbar, Footer, Assistant
 │   ├── globals.css               # Import Tailwind, @theme, gaya dasar
-│   ├── page.tsx                  # Beranda
-│   ├── not-found.tsx
 │   ├── sitemap.ts
 │   ├── robots.ts
-│   ├── layanan/[slug]/page.tsx   # Desktop, Web, Mobile, Custom, AI App (satu templat)
-│   ├── layanan/konsultasi-it/page.tsx
-│   ├── paket-website/page.tsx
-│   ├── portofolio/page.tsx
-│   ├── portofolio/[slug]/page.tsx
-│   ├── tentang-kami/page.tsx
-│   ├── kebijakan-privasi/page.tsx
-│   └── terima-kasih/page.tsx
+│   └── [lang]/                   # id atau en. Alamat Indonesia tampil tanpa awalan
+│       ├── layout.tsx            # html, huruf, PriceBar, Navbar, Footer, Assistant
+│       ├── page.tsx              # Beranda
+│       ├── not-found.tsx
+│       ├── [...rest]/page.tsx    # Alamat tak dikenal menjadi 404 dalam bahasanya
+│       ├── layanan/[slug]/page.tsx   # Desktop, Web, Mobile, Custom, AI App (satu templat)
+│       ├── layanan/konsultasi-it/page.tsx
+│       ├── paket-website/page.tsx
+│       ├── portofolio/page.tsx
+│       ├── portofolio/[slug]/page.tsx
+│       ├── tentang-kami/page.tsx
+│       ├── kebijakan-privasi/page.tsx
+│       └── terima-kasih/page.tsx
 │
 ├── components/
 │   ├── ui/                       # Bagian terkecil, tidak tahu soal Kuadran
@@ -64,20 +66,14 @@ src/
 │                                 # send-inquiry (Server Action)
 │
 ├── content/                      # Semua teks dan data yang bisa diganti pemilik
-│   ├── site.ts                   # Nama, alamat, kontak, navigasi
-│   ├── services.ts               # Nama, tautan, dan keterangan singkat layanan
-│   ├── service-pages.ts          # Isi kelima halaman layanan
-│   ├── packages.ts
-│   ├── projects.ts               # Daftar proyek
-│   ├── portfolio.ts              # Teks Portofolio dan cerita lengkap proyek
-│   ├── clients.ts
-│   ├── company.ts                # Angka perusahaan dan data direktur
-│   ├── inquiry.ts                # Teks dan pilihan formulir
-│   ├── assistant.ts              # Pertanyaan dan jawaban asisten
-│   ├── home.ts                   # Teks yang hanya ada di halaman itu
-│   ├── about.ts
-│   ├── consultation.ts
-│   └── types.ts
+│   ├── get-content.ts            # getContent() dan getLocale() untuk Server Component
+│   ├── types.ts
+│   ├── clients.ts                # Sama di semua bahasa
+│   ├── id/                       # Bahasa Indonesia, sumber data dan susunannya
+│   │                             # site, navigation, services, service-pages, packages,
+│   │                             # projects, portfolio, company, inquiry, assistant,
+│   │                             # illustrations, home, about, consultation, not-found
+│   └── en/                       # Terjemahan, dengan nama berkas yang sama
 │
 ├── three/
 │   ├── hero-canvas.tsx           # Komponen client untuk 3D di hero
@@ -98,7 +94,9 @@ public/images/{brand,clients,projects,team}/
 
 | Yang ingin diubah | Buka |
 |---|---|
-| Teks, harga, proyek, klien, kontak | `src/content/` |
+| Teks | `src/content/id/` dan `src/content/en/` |
+| Harga, kontak, gambar proyek | `src/content/id/` saja, versi Inggris mengikutinya |
+| Klien | `src/content/clients.ts` |
 | Warna, huruf, batas ukuran layar | `src/app/globals.css` |
 | Tombol, judul, kolom isian | `src/components/ui/` |
 | Navbar, pita harga, footer | `src/components/layout/` |
@@ -125,7 +123,7 @@ Folder ini hanya rujukan. Kecualikan dari TypeScript, ESLint, Prettier, dan pemi
 
 **Penamaan**
 - Berkas dan folder `kebab-case`, komponen `PascalCase`, fungsi dan variabel `camelCase`.
-- Nama kode dalam bahasa Inggris. Teks yang dibaca pengunjung dalam bahasa Indonesia.
+- Nama kode dalam bahasa Inggris. Teks yang dibaca pengunjung ada di `content`, dalam bahasa Indonesia dan Inggris.
 - Satu berkas berisi satu komponen, dan nama berkas sama dengan nama komponennya.
 
 **Komponen**
@@ -164,6 +162,13 @@ Folder ini hanya rujukan. Kecualikan dari TypeScript, ESLint, Prettier, dan pemi
 - Isi di `content` diberi tipe dari `content/types.ts` dan `as const satisfies`.
 - Data yang belum asli diberi `isSample: true`, dan komponennya menampilkan tanda contoh dari nilai itu. Kalimat tandanya berbeda per bagian, jadi disimpan sebagai `sampleNote`.
 
+**Dua bahasa**
+- Indonesia adalah bahasa utama tanpa awalan alamat. Inggris ada di bawah `/en` dengan alamat yang sama. Pengaturannya di `next.config.ts` dan `lib/locale.ts`.
+- Setiap teks baru ditulis di `content/id` dan `content/en`. Pemeriksaan tipe gagal kalau salah satunya kurang. Teks yang ikut tersalin lewat `...source` tidak terdeteksi, jadi periksa sendiri.
+- Server Component memakai `getContent()`. Komponen client menerima teks lewat props, supaya browser tidak mengunduh kedua bahasa.
+- Komponen client memakai `usePagePath()`, bukan `usePathname()`, karena alamat di server berawalan `/id`.
+- Tulisan di layar benda 3D ditulis di berkas bendanya sebagai `{ id, en }`.
+
 **3D**
 - Tiap benda mengekspor satu fungsi dengan bentuk yang sama: membuat objek, memperbarui per frame, dan membersihkan memori.
 - `hero-canvas` memuat benda lewat import dinamis, jadi tiap halaman hanya mengunduh bendanya sendiri.
@@ -200,8 +205,8 @@ Folder ini hanya rujukan. Kecualikan dari TypeScript, ESLint, Prettier, dan pemi
 
 ## Wajib dijaga
 
-- Bahasa situs Indonesia (`lang="id"`).
+- Situs tersedia dalam bahasa Indonesia (utama, `lang="id"`) dan Inggris (`lang="en"`).
 - Jangan menyebut bahasa pemrograman atau framework di halaman.
 - Jangan membuat testimoni, angka, atau klien baru. Data di `DATA-CONTOH.md` tetap diberi tanda contoh sampai diganti.
-- Konsultasi selalu ditulis "Konsultasi gratis", tanpa batas waktu.
+- Konsultasi selalu ditulis "Konsultasi gratis" ("Free consultation" dalam bahasa Inggris), tanpa batas waktu.
 - Semua fungsi bisa dipakai dengan keyboard, fokus terlihat, dan `prefers-reduced-motion` dihormati.

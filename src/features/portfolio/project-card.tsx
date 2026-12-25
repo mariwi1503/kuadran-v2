@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { getCategoryName } from "@/content/portfolio";
+import { getContent } from "@/content/get-content";
 import type { Project } from "@/content/types";
 import { CaseResult } from "@/components/shared/case-result";
 
 /** Kartu proyek di daftar portofolio. */
-export function ProjectCard({ project }: { project: Project }) {
+export async function ProjectCard({ project }: { project: Project }) {
+  const { getCategoryName } = await getContent();
   const { service, client, title, description, result, image } = project;
 
   return (

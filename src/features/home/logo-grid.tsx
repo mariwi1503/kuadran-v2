@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { clients } from "@/content/clients";
-import type { Client } from "@/content/types";
+import type { Client, Content } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 const SMARTPHONE_COUNT = 9;
@@ -24,7 +24,9 @@ function logoStyle({ logo, primaryRank }: Client): CSSProperties {
   } as CSSProperties;
 }
 
-export function LogoGrid() {
+type LogoGridProps = Pick<Content["homeClients"], "moreLabel" | "lessLabel">;
+
+export function LogoGrid({ moreLabel, lessLabel }: LogoGridProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const gridId = useId();
 
@@ -58,7 +60,7 @@ export function LogoGrid() {
           aria-expanded={isExpanded}
           aria-controls={gridId}
         >
-          {isExpanded ? "Tampilkan lebih sedikit" : "Lihat semua klien"}
+          {isExpanded ? lessLabel : moreLabel}
         </Button>
       </div>
     </>

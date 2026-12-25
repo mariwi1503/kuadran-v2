@@ -1,12 +1,12 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { assistant } from "@/content/assistant";
-import type { AssistantTopicId } from "@/content/assistant";
+import type { AssistantTopicId } from "@/content/id/assistant";
 import { cn } from "@/lib/cn";
+import { usePagePath } from "@/lib/use-page-path";
 import { RobotCanvas } from "@/three/robot-canvas";
+import type { AssistantContent } from "./assistant-content";
 import { AssistantPanel } from "./assistant-panel";
 import { ChatIcon } from "./chat-icon";
 import { CloseIcon } from "./close-icon";
@@ -30,8 +30,9 @@ const robotPlaces = {
 } as const;
 
 /** Tombol di kanan bawah yang membuka tanya jawab otomatis. */
-export function Assistant() {
-  const pathname = usePathname();
+export function Assistant({ content }: { content: AssistantContent }) {
+  const { assistant } = content;
+  const { pathname } = usePagePath();
   const [isPastHero, setIsPastHero] = useState(false);
   /** Robot baru diunduh setelah tombolnya pernah tampil. */
   const [hasAppeared, setHasAppeared] = useState(false);
@@ -146,6 +147,7 @@ export function Assistant() {
       </button>
       {isOpen && (
         <AssistantPanel
+          content={content}
           id={panelId}
           history={history}
           hasRobot={hasRobot}

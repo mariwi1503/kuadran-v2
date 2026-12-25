@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
-import { serviceHeroActions } from "@/content/services";
+import { getContent } from "@/content/get-content";
 import type { NavLink } from "@/content/types";
 import type { HeroObjectName } from "@/three/hero-canvas";
 import { PageHero } from "./page-hero";
@@ -17,12 +17,10 @@ interface ServiceHeroProps {
 }
 
 /** Hero Konsultasi IT dan halaman layanan. */
-export function ServiceHero({
-  illustration,
-  secondaryAction = serviceHeroActions.secondary,
-  ...hero
-}: ServiceHeroProps) {
-  const { primary } = serviceHeroActions;
+export async function ServiceHero({ illustration, secondaryAction, ...hero }: ServiceHeroProps) {
+  const { serviceHeroActions } = await getContent();
+  const { primary, secondary } = serviceHeroActions;
+  const { href, label } = secondaryAction ?? secondary;
 
   return (
     <PageHero
@@ -41,8 +39,8 @@ export function ServiceHero({
           <Button href={primary.href} className="w-full tablet:w-auto">
             {primary.label}
           </Button>
-          <TextLink href={secondaryAction.href} className="font-medium">
-            {secondaryAction.label}
+          <TextLink href={href} className="font-medium">
+            {label}
           </TextLink>
         </>
       }

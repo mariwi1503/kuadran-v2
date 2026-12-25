@@ -6,19 +6,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { inquiryActions, inquiryNeeds } from "@/content/inquiry";
-import type { InquiryNeed } from "@/content/inquiry";
-import { site } from "@/content/site";
 import { buildInquiryUrls } from "./build-inquiry-urls";
 import type { InquiryChannel } from "./build-inquiry-urls";
+import type { InquiryContent } from "./inquiry-content";
 
 interface ContactFormProps {
-  defaultNeed: InquiryNeed;
+  content: InquiryContent;
+  /** Salah satu dari inquiryNeeds. */
+  defaultNeed: string;
   /** Tulisan yang lebih rinci untuk pilihan awal, misalnya "Paket Website Lite". */
   defaultNeedLabel?: string;
 }
 
-export function ContactForm({ defaultNeed, defaultNeedLabel = defaultNeed }: ContactFormProps) {
+export function ContactForm({
+  content,
+  defaultNeed,
+  defaultNeedLabel = defaultNeed,
+}: ContactFormProps) {
+  const { site, inquiryNeeds, inquiryFields: fields, inquiryActions } = content;
   const [sent, setSent] = useState<{ channel: InquiryChannel; url: string } | null>(null);
   const needs = [defaultNeedLabel, ...inquiryNeeds.filter((need) => need !== defaultNeed)];
 
@@ -28,7 +33,7 @@ export function ContactForm({ defaultNeed, defaultNeedLabel = defaultNeed }: Con
     const { submitter } = event.nativeEvent;
     const isEmail = submitter instanceof HTMLButtonElement && submitter.value === "email";
     const channel = isEmail ? "email" : "whatsapp";
-    const url = buildInquiryUrls(new FormData(event.currentTarget))[channel];
+    const url = buildInquiryUrls(new FormData(event.currentTarget), content)[channel];
 
     if (channel === "email") window.location.assign(url);
     else window.open(url, "_blank", "noopener");
@@ -42,14 +47,19 @@ export function ContactForm({ defaultNeed, defaultNeedLabel = defaultNeed }: Con
       className="grid gap-5 rounded-sm bg-white px-5 py-6 text-ink tablet:p-9"
     >
       <div className="grid gap-5 tablet:grid-cols-2">
-        <Input id="contact-name" name="name" label="Nama" autoComplete="name" required />
-        <Input id="contact-company" name="company" label="Perusahaan" autoComplete="organization" />
+        <Input id="contact-name" name="name" label={fields.name} autoComplete="name" required />
+        <Input
+          id="contact-company"
+          name="company"
+          label={fields.company}
+          autoComplete="organization"
+        />
       </div>
       <Input
         id="contact-whatsapp"
         name="whatsapp"
         type="tel"
-        label="Nomor WhatsApp"
+        label={fields.whatsapp}
         autoComplete="tel"
         required
       />
@@ -58,10 +68,10 @@ export function ContactForm({ defaultNeed, defaultNeedLabel = defaultNeed }: Con
         key={defaultNeedLabel}
         id="contact-need"
         name="need"
-        label="Yang Anda butuhkan"
+        label={fields.need}
         options={needs}
       />
-      <Textarea id="contact-message" name="message" label="Ceritakan kebutuhan Anda" rows={4} />
+      <Textarea id="contact-message" name="message" label={fields.message} rows={4} />
       <div className="grid gap-3 tablet:grid-cols-2">
         <Button type="submit" value="whatsapp">
           {inquiryActions.whatsapp}

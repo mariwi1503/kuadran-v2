@@ -2,9 +2,10 @@ import { FeatureGrid } from "@/components/shared/feature-grid";
 import { SampleNote } from "@/components/shared/sample-note";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { consultationResults } from "@/content/consultation";
+import { getContent } from "@/content/get-content";
 
-export function ConsultationResults() {
+export async function ConsultationResults() {
+  const { consultationResults } = await getContent();
   const { title, isSample, sampleNote, items } = consultationResults;
 
   return (

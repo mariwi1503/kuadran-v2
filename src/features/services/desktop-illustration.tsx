@@ -1,3 +1,5 @@
+import { getContent } from "@/content/get-content";
+
 const itemWidths = [110, 84, 128, 96, 70] as const;
 const receiptLines = [40, 48, 30] as const;
 
@@ -10,7 +12,10 @@ const keys = Array.from({ length: KEY_COLUMNS * 3 }, (_, index) => ({
 }));
 
 /** Aplikasi kasir di monitor dengan papan ketik, printer struk, dan pemindai barcode. */
-export function DesktopIllustration({ label }: { label: string }) {
+export async function DesktopIllustration({ label }: { label: string }) {
+  const { illustrations } = await getContent();
+  const texts = illustrations.desktop;
+
   return (
     <svg role="img" aria-label={label} viewBox="0 0 640 510" className="block h-auto w-full">
       {/* Monitor */}
@@ -18,7 +23,7 @@ export function DesktopIllustration({ label }: { label: string }) {
       <rect x="122" y="42" width="396" height="266" rx="4" className="fill-white" />
       <rect x="122" y="42" width="396" height="34" className="fill-brand" />
       <text x="138" y="65" fontSize="16" className="fill-white font-semibold">
-        Kasir
+        {texts.title}
       </text>
       {itemWidths.map((width, index) => (
         <g key={width} transform={`translate(0 ${index * 38})`}>
@@ -30,13 +35,13 @@ export function DesktopIllustration({ label }: { label: string }) {
       ))}
       <rect x="374" y="90" width="128" height="96" rx="6" className="fill-graphite" />
       <text x="390" y="118" fontSize="15" className="fill-white font-medium">
-        Total
+        {texts.total}
       </text>
       <rect x="390" y="134" width="84" height="16" rx="4" className="fill-white" />
       <rect x="390" y="162" width="56" height="8" rx="4" className="fill-subtle" />
       <rect x="374" y="200" width="128" height="72" rx="6" className="fill-brand" />
       <text x="414" y="243" fontSize="18" className="fill-white font-semibold">
-        Bayar
+        {texts.pay}
       </text>
       <rect x="290" y="320" width="60" height="34" className="fill-art-gray" />
       <rect x="230" y="354" width="180" height="14" rx="7" className="fill-art-stand" />

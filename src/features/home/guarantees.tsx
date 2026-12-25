@@ -1,9 +1,10 @@
 import { SampleNote } from "@/components/shared/sample-note";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { homeGuarantees } from "@/content/home";
+import { getContent } from "@/content/get-content";
 
-export function Guarantees() {
+export async function Guarantees() {
+  const { homeGuarantees } = await getContent();
   const { title, isSample, sampleNote, items } = homeGuarantees;
 
   return (

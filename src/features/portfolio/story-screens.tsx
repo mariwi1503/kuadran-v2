@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { storyTexts } from "@/content/portfolio";
+import { getContent } from "@/content/get-content";
 import type { ProjectStory } from "@/content/types";
 
-export function StoryScreens({ screens }: Pick<ProjectStory, "screens">) {
+export async function StoryScreens({ screens }: Pick<ProjectStory, "screens">) {
+  const { storyTexts } = await getContent();
   return (
     <Section tone="mist" spacing="spacious">
       <Heading>{storyTexts.screensTitle}</Heading>

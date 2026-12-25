@@ -1,7 +1,12 @@
+import { getContent } from "@/content/get-content";
+
 const barcode = [5, 8, 4, 9, 5, 7, 4, 8, 6, 5] as const;
 
 /** Layar pemindaian barang dan rute, dengan notifikasi tugas baru. */
-export function MobileIllustration({ label }: { label: string }) {
+export async function MobileIllustration({ label }: { label: string }) {
+  const { illustrations } = await getContent();
+  const texts = illustrations.mobile;
+
   return (
     <svg role="img" aria-label={label} viewBox="0 0 640 540" className="block h-auto w-full">
       {/* Ponsel pemindai */}
@@ -11,7 +16,7 @@ export function MobileIllustration({ label }: { label: string }) {
         <rect x="9" y="9" width="212" height="80" rx="22" className="fill-brand" />
         <rect x="9" y="60" width="212" height="29" className="fill-brand" />
         <text x="27" y="58" fontSize="17" className="fill-white font-semibold">
-          Pindai barang
+          {texts.scan}
         </text>
         <rect x="35" y="120" width="160" height="160" rx="10" className="fill-mist-light" />
         {barcode.map((width, index) => (
@@ -32,7 +37,7 @@ export function MobileIllustration({ label }: { label: string }) {
         />
         <rect x="27" y="310" width="176" height="48" rx="8" className="fill-ink" />
         <text x="80" y="340" fontSize="15" className="fill-white font-semibold">
-          Simpan
+          {texts.save}
         </text>
       </g>
       {/* Ponsel peta */}
@@ -57,7 +62,7 @@ export function MobileIllustration({ label }: { label: string }) {
         <circle cx="42" cy="225" r="10" className="fill-ink" />
         <circle cx="181" cy="62" r="13" className="fill-brand" />
         <text x="27" y="298" fontSize="17" className="fill-ink font-semibold">
-          Rute hari ini
+          {texts.route}
         </text>
         <rect x="27" y="314" width="120" height="8" rx="4" className="fill-art-line" />
         <rect x="27" y="340" width="176" height="52" rx="8" className="fill-mist-light" />
@@ -68,7 +73,7 @@ export function MobileIllustration({ label }: { label: string }) {
       <rect x="250" y="20" width="330" height="76" rx="14" className="fill-white" />
       <rect x="268" y="38" width="40" height="40" rx="8" className="fill-brand" />
       <text x="324" y="56" fontSize="17" className="fill-ink font-semibold">
-        Tugas baru masuk
+        {texts.notification}
       </text>
       <rect x="324" y="68" width="170" height="8" rx="4" className="fill-art-line" />
     </svg>

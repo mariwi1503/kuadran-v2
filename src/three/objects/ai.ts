@@ -16,29 +16,29 @@ function paintChat({ fill, box, text, logo }: Painter, width: number, height: nu
   fill(0, 0, width, height, white);
   fill(0, 0, width, 50, ink);
   logo(30, 25, 14, white);
-  text("Asisten", 56, 26, 18, white);
+  text({ id: "Asisten", en: "Assistant" }, 56, 26, 18, white);
 
   box(width - 212, 70, 192, 44, 9, soft);
-  text("Apakah stok cukup?", width - 198, 93, 16.5, ink, 500);
+  text({ id: "Apakah stok cukup?", en: "Is stock enough?" }, width - 198, 93, 16.5, ink, 500);
 
   // Jawabannya balok merah 3D yang melayang di atas ruang kosong ini.
   box(20, 254, 150, 10, 5, mid);
   box(20, 272, 104, 10, 5, mid);
 
   box(20, height - 54, width - 40, 36, 8, soft);
-  text("Tulis pertanyaan", 34, height - 35, 13, muted, 500);
+  text({ id: "Tulis pertanyaan", en: "Type a question" }, 34, height - 35, 13, muted, 500);
   box(width - 52, height - 49, 27, 26, 6, ink);
 }
 
 function paintAnswer({ fill, text }: Painter, width: number, height: number) {
   fill(0, 0, width, height, cherry);
-  text("Cukup untuk 6 hari", 17, 30, 19, white);
-  text("Sumber: Laporan stok", 17, 59, 14, white, 500);
+  text({ id: "Cukup untuk 6 hari", en: "Enough for 6 days" }, 17, 30, 19, white);
+  text({ id: "Sumber: Laporan stok", en: "Source: Stock report" }, 17, 59, 14, white, 500);
 }
 
 function paintReport({ fill, box, text }: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
-  text("Laporan stok", 15, 25, 17, ink);
+  text({ id: "Laporan stok", en: "Stock report" }, 15, 25, 17, ink);
   [0, 1, 2, 3, 4].forEach((index) => {
     const y = 50 + index * 29;
     box(15, y, 13, 13, 3, index === 2 ? red : ink);
@@ -48,9 +48,9 @@ function paintReport({ fill, box, text }: Painter, width: number, height: number
 }
 
 /** Jendela percakapan dengan jawaban yang melayang, dan laporan yang sedang dibaca. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const frame = createSlab({
     width: 3.5,

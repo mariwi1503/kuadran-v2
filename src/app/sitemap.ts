@@ -1,8 +1,12 @@
 import type { MetadataRoute } from "next";
-import { websitePackages } from "@/content/packages";
-import { projectStories } from "@/content/portfolio";
-import { appServices, consultation } from "@/content/services";
-import { site } from "@/content/site";
+import { websitePackages } from "@/content/id/packages";
+import { projectStories } from "@/content/id/portfolio";
+import { appServices, consultation } from "@/content/id/services";
+import { site } from "@/content/id/site";
+import { getLanguageUrls } from "@/lib/get-alternates";
+import { locales, localizePath } from "@/lib/locale";
+
+const toUrl = (path: string) => new URL(path, site.website.href).href;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const { home, portfolio, about } = site.nav;
@@ -15,5 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectStories.map(({ slug }) => `${portfolio.href}/${slug}`),
     about.href,
   ];
-  return paths.map((path) => ({ url: new URL(path, site.website.href).href }));
+  return paths.flatMap((path) => {
+    const languages = Object.fromEntries(
+      Object.entries(getLanguageUrls(path)).map(([language, url]) => [language, toUrl(url)]),
+    );
+    return locales.map((locale) => ({
+      url: toUrl(localizePath(path, locale)),
+      alternates: { languages },
+    }));
+  });
 }

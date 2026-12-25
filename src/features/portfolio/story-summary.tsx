@@ -1,10 +1,14 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { Split } from "@/components/ui/split";
-import { storyTexts } from "@/content/portfolio";
+import { getContent } from "@/content/get-content";
 import type { ProjectStory } from "@/content/types";
 
-export function StorySummary({ problem, solution }: Pick<ProjectStory, "problem" | "solution">) {
+export async function StorySummary({
+  problem,
+  solution,
+}: Pick<ProjectStory, "problem" | "solution">) {
+  const { storyTexts } = await getContent();
   const parts = [
     { title: storyTexts.problemTitle, paragraphs: problem },
     { title: storyTexts.solutionTitle, paragraphs: solution },

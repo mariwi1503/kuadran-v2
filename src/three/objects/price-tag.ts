@@ -19,10 +19,10 @@ function paintWebsite(painter: Painter, width: number, height: number) {
 
   logo(27, 58, 10);
   [0, 1, 2].forEach((index) => box(250 + index * 44, 55, 32, 6, 3, mid));
-  text("Usaha Anda", 20, 100, 25, ink);
-  text("mudah ditemukan", 20, 128, 17, ink, 500);
+  text({ id: "Usaha Anda", en: "Your business" }, 20, 100, 25, ink);
+  text({ id: "mudah ditemukan", en: "easy to find" }, 20, 128, 17, ink, 500);
   box(20, 148, 96, 30, 5, red);
-  text("Hubungi", 40, 164, 13, white);
+  text({ id: "Hubungi", en: "Contact" }, 40, 164, 13, white);
 
   context.save();
   context.beginPath();
@@ -45,8 +45,8 @@ function paintWebsite(painter: Painter, width: number, height: number) {
 
 function paintPrice({ fill, text }: Painter, width: number, height: number) {
   fill(0, 0, width, height, cherry);
-  text("mulai", 9, 20, 17, white, 500);
-  text("Rp1.500.000", 8, 54, 30, white);
+  text({ id: "mulai", en: "from" }, 9, 20, 17, white, 500);
+  text({ id: "Rp1.500.000", en: "Rp1,500,000" }, 8, 54, 30, white);
 }
 
 function paintDomain({ context, fill, box, text }: Painter, width: number, height: number) {
@@ -59,7 +59,7 @@ function paintDomain({ context, fill, box, text }: Painter, width: number, heigh
   context.lineTo(21, 27);
   context.lineTo(29, 17);
   context.stroke();
-  text("www.usahaanda.com", 45, height / 2 + 1, 15.5, ink);
+  text({ id: "www.usahaanda.com", en: "www.yourshop.com" }, 45, height / 2 + 1, 15.5, ink);
 }
 
 /** Label harga dengan ujung runcing dan lubang tali. */
@@ -91,9 +91,9 @@ function createTag(material: Material): Mesh {
 }
 
 /** Jendela website dengan label harga dan alamat domain yang melayang. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const frame = createSlab({
     width: 3.96,

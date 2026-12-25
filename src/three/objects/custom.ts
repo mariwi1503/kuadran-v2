@@ -26,12 +26,12 @@ interface ModuleOptions {
 }
 
 function paintSales({ text, bars }: Painter, width: number, height: number) {
-  text("Penjualan", 14, 24, 17, ink);
+  text({ id: "Penjualan", en: "Sales" }, 14, 24, 17, ink);
   bars(8, 46, width - 16, height - 60, [0.35, 0.55, 0.45, 0.95, 0.7]);
 }
 
 function paintSchedule({ text, box }: Painter) {
-  text("Jadwal", 14, 22, 15, ink);
+  text({ id: "Jadwal", en: "Schedule" }, 14, 22, 15, ink);
   [0, 1, 2, 3, 4, 5].forEach((day) => box(14 + day * 27, 40, 20, 32, 4, day === 3 ? red : mid));
 }
 
@@ -65,7 +65,7 @@ function paintList({ box }: Painter, width: number) {
 }
 
 function paintApproval({ text, box }: Painter, width: number, height: number) {
-  text("Persetujuan", 14, height / 2 + 1, 16, ink);
+  text({ id: "Persetujuan", en: "Approval" }, 14, height / 2 + 1, 16, ink);
   box(width - 142, height / 2 - 15, 62, 30, 6, mid);
   box(width - 74, height / 2 - 15, 62, 30, 6, ink);
 }
@@ -81,14 +81,14 @@ function paintOwnFeature({ context, text, box }: Painter, _width: number, height
   context.moveTo(25, middle);
   context.lineTo(47, middle);
   context.stroke();
-  text("Fitur khusus Anda", 70, middle + 1, 19, white);
+  text({ id: "Fitur khusus Anda", en: "Your own feature" }, 70, middle + 1, 19, white);
 }
 
 /** Modul berbeda fungsi yang disusun menjadi satu aplikasi. Modul merah keluar masuk papan. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
   const { shell, ink: dark } = materials;
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const createModule = (options: ModuleOptions): Group => {
     const { column, row, columns, rows, material, background = white, paint } = options;

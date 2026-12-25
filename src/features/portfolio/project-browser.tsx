@@ -2,8 +2,7 @@
 
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
-import { projectCategories, projectList } from "@/content/portfolio";
-import type { ProjectCategory } from "@/content/types";
+import type { Content, ProjectCategory } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 /** Kartu dibuat di server. Komponen ini hanya memilih mana yang tampil. */
@@ -14,21 +13,30 @@ interface ProjectItem {
 }
 
 interface ProjectBrowserProps {
+  categories: Content["projectCategories"];
+  filterLabel: string;
+  allLabel: string;
   lead: ProjectItem;
   items: readonly ProjectItem[];
   /** Tanda data contoh, di antara saringan dan daftar. */
   note: ReactNode;
 }
 
-const filters = [{ id: "all", name: projectList.allLabel }, ...projectCategories] as const;
-
-export function ProjectBrowser({ lead, items, note }: ProjectBrowserProps) {
+export function ProjectBrowser({
+  categories,
+  filterLabel,
+  allLabel,
+  lead,
+  items,
+  note,
+}: ProjectBrowserProps) {
+  const filters = [{ id: "all", name: allLabel }, ...categories] as const;
   const [active, setActive] = useState<ProjectCategory | "all">("all");
   const isShown = (item: ProjectItem) => active === "all" || item.service === active;
 
   return (
     <>
-      <div role="group" aria-label={projectList.filterLabel} className="flex flex-wrap gap-2.5">
+      <div role="group" aria-label={filterLabel} className="flex flex-wrap gap-2.5">
         {filters.map(({ id, name }) => (
           <button
             key={id}

@@ -15,15 +15,17 @@ function paintShop({ fill, box, dot, text, logo }: Painter, width: number, heigh
   fill(0, 0, width, 40, ink);
   [red, white, "#8a8a90"].forEach((color, index) => dot(20 + index * 17, 20, 5.5, color));
   box(84, 10, 290, 20, 10, "#3a3a3e");
-  text("www.bisnisanda.com", 98, 21, 11, white, 500);
+  text({ id: "www.bisnisanda.com", en: "www.yourbusiness.com" }, 98, 21, 11, white, 500);
 
   logo(30, 64, 11);
-  ["Produk", "Layanan", "Kontak"].forEach((label, index) =>
-    text(label, 236 + index * 62, 65, 11.5, ink, 500),
-  );
+  [
+    { id: "Produk", en: "Products" },
+    { id: "Layanan", en: "Services" },
+    { id: "Kontak", en: "Contact" },
+  ].forEach((label, index) => text(label, 236 + index * 62, 65, 11.5, ink, 500));
   box(18, 88, width - 36, 118, 6, soft);
-  text("Toko Anda", 36, 120, 23, ink);
-  text("buka di mana saja", 36, 146, 15, ink, 500);
+  text({ id: "Toko Anda", en: "Your shop" }, 36, 120, 23, ink);
+  text({ id: "buka di mana saja", en: "open anywhere" }, 36, 146, 15, ink, 500);
   [0, 134, 268].forEach((x, index) => {
     box(18 + x, 220, 126, 58, 6, soft);
     box(28 + x, 232, 34, 34, 4, index === 1 ? red : mid);
@@ -34,13 +36,13 @@ function paintShop({ fill, box, dot, text, logo }: Painter, width: number, heigh
 
 function paintVisitors({ fill, text, bars }: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
-  text("Pengunjung", 14, 20, 13, ink);
+  text({ id: "Pengunjung", en: "Visitors" }, 14, 20, 13, ink);
   bars(10, 36, width - 20, 62, [0.35, 0.5, 0.45, 0.72, 0.95, 0.8]);
 }
 
 function paintOrder({ fill, text }: Painter, width: number, height: number) {
   fill(0, 0, width, height, cherry);
-  text("Pesan sekarang", 9, height / 2 + 1, 13, white);
+  text({ id: "Pesan sekarang", en: "Order now" }, 9, height / 2 + 1, 13, white);
 }
 
 function createCursor(material: Material): Mesh {
@@ -68,9 +70,9 @@ function createCursor(material: Material): Mesh {
 }
 
 /** Jendela browser dengan kartu, tombol, dan kursor yang melayang di depannya. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const frame = createSlab({
     width: 4.36,

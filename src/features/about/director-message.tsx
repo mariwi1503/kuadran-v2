@@ -1,8 +1,9 @@
 import { DirectorSection } from "@/components/shared/director-section";
 import { Heading } from "@/components/ui/heading";
-import { aboutDirector } from "@/content/about";
+import { getContent } from "@/content/get-content";
 
-export function DirectorMessage() {
+export async function DirectorMessage() {
+  const { aboutDirector } = await getContent();
   return (
     <DirectorSection
       variant="full"

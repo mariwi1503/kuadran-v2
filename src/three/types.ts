@@ -1,4 +1,5 @@
 import type { Object3D, Raycaster } from "three";
+import type { Locale } from "@/lib/locale";
 
 export interface Frame {
   /** Detik sejak adegan mulai. Tetap 1.4 saat gerakan dikurangi. */
@@ -55,6 +56,8 @@ export interface HeroObject {
 export interface ObjectContext {
   /** Meminta satu gambar baru, misalnya setelah huruf selesai dimuat. */
   requestRender: () => void;
+  /** Bahasa tulisan di layar benda. */
+  locale: Locale;
 }
 
 export type CreateHeroObject = (context: ObjectContext) => HeroObject;

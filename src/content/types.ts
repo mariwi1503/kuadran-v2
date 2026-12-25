@@ -1,3 +1,5 @@
+import type { dictionary } from "./id/dictionary";
+
 export type ServiceId = "consultation" | "desktop" | "web" | "mobile" | "custom" | "ai";
 
 export interface Service {
@@ -23,6 +25,7 @@ export interface Site {
   /** Penerima isian formulir. Boleh berbeda dari email yang ditampilkan. */
   inquiryEmail: string;
   whatsapp: string;
+  callCenterLabel: string;
   callCenter: string;
   website: NavLink;
   nav: { home: NavLink; portfolio: NavLink; about: NavLink; consultation: NavLink };
@@ -163,3 +166,20 @@ export interface AssistantTopic<TopicId extends string = string> {
   needsAdmin?: boolean;
   next: readonly TopicId[];
 }
+
+/** Penanda yang harus sama di semua bahasa, jadi nilainya tetap diperiksa. */
+type SharedKey = "id" | "slug" | "service" | "others" | "next" | "assistantMenu";
+
+/** Susunan yang sama, dengan teks dan angka yang boleh berbeda. */
+type Translated<T> = T extends (...args: never[]) => unknown
+  ? T
+  : T extends string
+    ? string
+    : T extends number
+      ? number
+      : T extends boolean
+        ? boolean
+        : { readonly [K in keyof T]: K extends SharedKey ? T[K] : Translated<T[K]> };
+
+/** Isi website dalam satu bahasa. Susunannya mengikuti versi Indonesia. */
+export type Content = Translated<typeof dictionary>;

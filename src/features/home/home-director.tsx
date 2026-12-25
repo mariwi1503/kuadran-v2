@@ -1,10 +1,10 @@
 import { DirectorSection } from "@/components/shared/director-section";
 import { Heading } from "@/components/ui/heading";
 import { TextLink } from "@/components/ui/text-link";
-import { homeDirector } from "@/content/home";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 
-export function HomeDirector() {
+export async function HomeDirector() {
+  const { homeDirector, site } = await getContent();
   return (
     <DirectorSection
       heading={

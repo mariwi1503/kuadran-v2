@@ -2,18 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaseResult } from "@/components/shared/case-result";
 import { Button } from "@/components/ui/button";
-import { getCategoryName, projectList } from "@/content/portfolio";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 import type { Project } from "@/content/types";
 
 /** Proyek utama dengan tautan ke cerita lengkapnya. */
-export function LeadProject({ project }: { project: Project }) {
+export async function LeadProject({ project }: { project: Project }) {
+  const { getCategoryName, projectList, site } = await getContent();
   const { slug, service, client, title, description, result, image } = project;
   const href = `${site.nav.portfolio.href}/${slug}`;
 
   return (
     <article className="mb-18 grid items-start gap-11 tablet:grid-cols-[7fr_5fr] tablet:gap-x-8 tablet:gap-y-12 desktop:items-center desktop:gap-14">
-      <Link href={href} aria-label={`Buka proyek ${title}`} className="block">
+      <Link href={href} aria-label={projectList.openLabel(title)} className="block">
         <Image
           {...image}
           alt={image.alt}

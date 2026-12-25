@@ -1,9 +1,10 @@
 import { NumberedSteps } from "@/components/shared/numbered-steps";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { consultationSteps } from "@/content/consultation";
+import { getContent } from "@/content/get-content";
 
-export function ConsultationSteps() {
+export async function ConsultationSteps() {
+  const { consultationSteps } = await getContent();
   const { title, steps, closing } = consultationSteps;
 
   return (

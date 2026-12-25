@@ -4,13 +4,12 @@ import { SampleNote } from "@/components/shared/sample-note";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { homeCases } from "@/content/home";
-import { getProject } from "@/content/projects";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 
 const grid = "grid gap-11 mt-11 tablet:gap-x-8 tablet:gap-y-12 desktop:gap-14";
 
-export function FeaturedCases() {
+export async function FeaturedCases() {
+  const { getProject, homeCases, site } = await getContent();
   const lead = getProject(homeCases.lead.slug);
   const others = homeCases.others.map(getProject);
 

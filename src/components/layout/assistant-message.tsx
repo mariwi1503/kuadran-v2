@@ -1,22 +1,22 @@
 import { RichText } from "@/components/shared/rich-text";
-import { assistant } from "@/content/assistant";
 import type { RichText as RichTextValue } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 interface AssistantMessageProps {
   value: RichTextValue;
-  isUser?: boolean;
+  /** Diisi untuk pesan pengunjung. Hanya dibacakan pembaca layar. */
+  userLabel?: string;
 }
 
-export function AssistantMessage({ value, isUser = false }: AssistantMessageProps) {
+export function AssistantMessage({ value, userLabel }: AssistantMessageProps) {
   return (
     <p
       className={cn(
         "max-w-[88%] rounded-sm px-3.5 py-2.5 text-note leading-[1.5]",
-        isUser ? "justify-self-end bg-white text-ink" : "justify-self-start bg-graphite-light",
+        userLabel ? "justify-self-end bg-white text-ink" : "justify-self-start bg-graphite-light",
       )}
     >
-      {isUser && <span className="sr-only">{assistant.userLabel} </span>}
+      {userLabel && <span className="sr-only">{userLabel} </span>}
       <RichText value={value} />
     </p>
   );

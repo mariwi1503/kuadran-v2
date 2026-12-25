@@ -1,8 +1,9 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { visionMission } from "@/content/about";
+import { getContent } from "@/content/get-content";
 
-export function VisionMission() {
+export async function VisionMission() {
+  const { visionMission } = await getContent();
   return (
     <Section spacing="spacious">
       <div className="grid gap-x-18 gap-y-12 tablet:grid-cols-2">

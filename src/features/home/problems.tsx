@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { homeProblems } from "@/content/home";
+import { getContent } from "@/content/get-content";
 import { cn } from "@/lib/cn";
 
 const row = "gap-x-8 gap-y-1.5 tablet:grid-cols-2 tablet:gap-y-3 desktop:gap-x-16";
 
-export function Problems() {
+export async function Problems() {
+  const { homeProblems } = await getContent();
   const { title, beforeLabel, afterLabel, items, question, action } = homeProblems;
 
   return (

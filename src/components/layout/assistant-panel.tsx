@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef } from "react";
 import { ServiceIcon } from "@/components/shared/service-icon";
-import { assistant, assistantMenu, assistantTopics } from "@/content/assistant";
-import type { AssistantTopicId } from "@/content/assistant";
-import { site } from "@/content/site";
+import type { AssistantTopicId } from "@/content/id/assistant";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp-url";
+import type { AssistantContent } from "./assistant-content";
 import { AssistantMessage } from "./assistant-message";
 import { PhoneIcon } from "./phone-icon";
 
 interface AssistantPanelProps {
+  content: AssistantContent;
   id: string;
   /** Pertanyaan yang sudah dipilih, dari yang paling awal. */
   history: readonly AssistantTopicId[];
@@ -18,7 +18,15 @@ interface AssistantPanelProps {
   hasRobot: boolean;
 }
 
-export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: AssistantPanelProps) {
+export function AssistantPanel({
+  content,
+  id,
+  history,
+  onAsk,
+  onReset,
+  hasRobot,
+}: AssistantPanelProps) {
+  const { assistant, assistantMenu, assistantTopics, site } = content;
   const titleId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastQuestionRef = useRef<HTMLDivElement>(null);
@@ -29,7 +37,9 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
   const options = lastTopic ? lastTopic.next : assistantMenu;
   const adminUrl = whatsappUrl(
     site.whatsapp,
-    assistant.adminMessage(lastTopicId === "other" ? undefined : lastTopic?.question),
+    lastTopic && lastTopicId !== "other"
+      ? assistant.adminMessageAbout.replace("{question}", lastTopic.question)
+      : assistant.adminMessage,
   );
 
   // Pilihan yang baru diklik sudah hilang, jadi fokus dipindah ke pilihan berikutnya.
@@ -73,7 +83,7 @@ export function AssistantPanel({ id, history, onAsk, onReset, hasRobot }: Assist
                 ref={isLast ? lastQuestionRef : undefined}
                 className="grid gap-2.5 pt-1.5"
               >
-                <AssistantMessage value={question} isUser />
+                <AssistantMessage value={question} userLabel={assistant.userLabel} />
                 {answer.map((value, part) => (
                   <AssistantMessage key={part} value={value} />
                 ))}

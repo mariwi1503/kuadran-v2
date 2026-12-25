@@ -10,6 +10,7 @@ import {
   Vector2,
   WebGLRenderer,
 } from "three";
+import type { Locale } from "@/lib/locale";
 import type { CreateHeroObject, Placement } from "../types";
 import { disposeTree } from "./dispose-tree";
 import { createEnvironment } from "./environment";
@@ -38,6 +39,7 @@ interface StageOptions {
   /** Elemen tempat gerakan kursor dibaca. Lebih luas dari kanvas. */
   pointerArea: HTMLElement;
   createObject: CreateHeroObject;
+  locale: Locale;
   onPick: (index: number) => void;
 }
 
@@ -46,7 +48,13 @@ export interface Stage {
   dispose: () => void;
 }
 
-export function createStage({ canvas, pointerArea, createObject, onPick }: StageOptions): Stage {
+export function createStage({
+  canvas,
+  pointerArea,
+  createObject,
+  locale,
+  onPick,
+}: StageOptions): Stage {
   const container = canvas.parentElement ?? canvas;
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -120,7 +128,7 @@ export function createStage({ canvas, pointerArea, createObject, onPick }: Stage
     if (!isRunning) wakeTimer = setTimeout(start, 40);
   };
 
-  const object = createObject({ requestRender });
+  const object = createObject({ requestRender, locale });
   const { placement = besideTitle } = object;
   const { rotation, sway } = placement;
   backdrop.position.z = placement.backdropZ;

@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { usePagePath } from "@/lib/use-page-path";
 import type { Stage } from "./engine/stage";
 import type { CreateHeroObject } from "./types";
 
@@ -43,6 +44,7 @@ export function HeroCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const { locale } = usePagePath();
   const isReady = status === "ready";
   const handlePick = useEffectEvent((index: number) => onActiveChange?.(index));
 
@@ -62,6 +64,7 @@ export function HeroCanvas({
         canvas,
         pointerArea: canvas.closest<HTMLElement>("[data-hero]") ?? canvas,
         createObject,
+        locale,
         onPick: (index) => handlePick(index),
       });
       setStatus("ready");
@@ -76,7 +79,7 @@ export function HeroCanvas({
       stageRef.current?.dispose();
       stageRef.current = null;
     };
-  }, [object]);
+  }, [object, locale]);
 
   useEffect(() => {
     if (isReady && activeIndex !== undefined) stageRef.current?.setActive(activeIndex);

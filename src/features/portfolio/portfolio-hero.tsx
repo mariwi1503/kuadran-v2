@@ -2,10 +2,10 @@ import { HeroImage } from "@/components/shared/hero-image";
 import { PageHero } from "@/components/shared/page-hero";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
-import { portfolioHero } from "@/content/portfolio";
-import { projects } from "@/content/projects";
+import { getContent } from "@/content/get-content";
 
-export function PortfolioHero() {
+export async function PortfolioHero() {
+  const { portfolioHero, projects } = await getContent();
   const { title, description, primaryAction, secondaryAction, objectLabel } = portfolioHero;
 
   return (

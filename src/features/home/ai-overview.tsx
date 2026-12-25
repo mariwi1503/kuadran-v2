@@ -2,10 +2,10 @@ import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { Split } from "@/components/ui/split";
 import { TextLink } from "@/components/ui/text-link";
-import { homeAi } from "@/content/home";
-import { aiService } from "@/content/services";
+import { getContent } from "@/content/get-content";
 
-export function AiOverview() {
+export async function AiOverview() {
+  const { aiService, homeAi } = await getContent();
   return (
     <Section spacing="spacious">
       <Split

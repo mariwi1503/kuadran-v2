@@ -1,9 +1,10 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { storyTexts } from "@/content/portfolio";
+import { getContent } from "@/content/get-content";
 import type { ProjectStory } from "@/content/types";
 
-export function StoryResults({ results }: Pick<ProjectStory, "results">) {
+export async function StoryResults({ results }: Pick<ProjectStory, "results">) {
+  const { storyTexts } = await getContent();
   return (
     <Section tone="brandDark" spacing="spacious">
       <Heading>{storyTexts.resultsTitle}</Heading>

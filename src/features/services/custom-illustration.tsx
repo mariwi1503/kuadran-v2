@@ -1,13 +1,18 @@
+import { getContent } from "@/content/get-content";
+
 const steps = [
-  { title: "Permintaan", note: "diisi oleh staf", x: 40, y: 20 },
-  { title: "Cek anggaran", note: "otomatis oleh sistem", x: 40, y: 210 },
-  { title: "Persetujuan", note: "oleh manajer", x: 370, y: 210, isDecision: true },
-  { title: "Pembelian", note: "diteruskan ke vendor", x: 40, y: 386 },
-  { title: "Laporan", note: "tercatat otomatis", x: 370, y: 386 },
-];
+  { id: "request", x: 40, y: 20 },
+  { id: "budget", x: 40, y: 210 },
+  { id: "approval", x: 370, y: 210, isDecision: true },
+  { id: "purchase", x: 40, y: 386 },
+  { id: "report", x: 370, y: 386 },
+] as const;
 
 /** Contoh alur pengadaan dari permintaan sampai laporan. */
-export function CustomIllustration({ label }: { label: string }) {
+export async function CustomIllustration({ label }: { label: string }) {
+  const { illustrations } = await getContent();
+  const texts = illustrations.custom;
+
   return (
     <svg role="img" aria-label={label} viewBox="0 0 640 490" className="block h-auto w-full">
       <path
@@ -17,32 +22,35 @@ export function CustomIllustration({ label }: { label: string }) {
         className="stroke-art-gray"
       />
       <path d="M360 243l14 9-14 9zM360 419l14 9-14 9z" className="fill-art-gray" />
-      {steps.map(({ title, note, x, y, isDecision }) => (
-        <g key={title} transform={`translate(${x} ${y})`}>
-          <rect
-            width="230"
-            height="84"
-            rx="8"
-            className={isDecision ? "fill-brand" : "fill-white"}
-          />
-          <text
-            x="20"
-            y="38"
-            fontSize="18"
-            className={isDecision ? "fill-white font-semibold" : "fill-ink font-semibold"}
-          >
-            {title}
-          </text>
-          <text
-            x="20"
-            y="62"
-            fontSize="14"
-            className={isDecision ? "fill-white font-medium" : "fill-muted font-medium"}
-          >
-            {note}
-          </text>
-        </g>
-      ))}
+      {steps.map(({ id, x, y, ...step }) => {
+        const isDecision = "isDecision" in step;
+        return (
+          <g key={id} transform={`translate(${x} ${y})`}>
+            <rect
+              width="230"
+              height="84"
+              rx="8"
+              className={isDecision ? "fill-brand" : "fill-white"}
+            />
+            <text
+              x="20"
+              y="38"
+              fontSize="18"
+              className={isDecision ? "fill-white font-semibold" : "fill-ink font-semibold"}
+            >
+              {texts[id].title}
+            </text>
+            <text
+              x="20"
+              y="62"
+              fontSize="14"
+              className={isDecision ? "fill-white font-medium" : "fill-muted font-medium"}
+            >
+              {texts[id].note}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

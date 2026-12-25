@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
-import { director } from "@/content/company";
+import { getContent } from "@/content/get-content";
 import { cn } from "@/lib/cn";
 import { DirectorBackdrop } from "./director-backdrop";
 
@@ -18,12 +18,13 @@ interface DirectorSectionProps {
   variant?: keyof typeof variants;
 }
 
-export function DirectorSection({
+export async function DirectorSection({
   heading,
   children,
   action,
   variant = "summary",
 }: DirectorSectionProps) {
+  const { director } = await getContent();
   return (
     <section className="overflow-hidden bg-mist px-6">
       <Container

@@ -1,11 +1,12 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { consultationGuide } from "@/content/consultation";
+import { getContent } from "@/content/get-content";
 import { cn } from "@/lib/cn";
 
 /** Mengarahkan pengunjung dari masalahnya ke layanan yang cocok. */
-export function ServiceGuide() {
+export async function ServiceGuide() {
+  const { consultationGuide } = await getContent();
   const { title, description, items } = consultationGuide;
 
   return (

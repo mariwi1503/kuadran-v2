@@ -3,9 +3,7 @@ import { SampleNote } from "@/components/shared/sample-note";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { TextLink } from "@/components/ui/text-link";
-import { getCategoryName, storyTexts } from "@/content/portfolio";
-import { caseSection } from "@/content/projects";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 import type { Project, ProjectStory } from "@/content/types";
 
 interface StoryHeaderProps {
@@ -13,7 +11,8 @@ interface StoryHeaderProps {
   story: ProjectStory;
 }
 
-export function StoryHeader({ project, story }: StoryHeaderProps) {
+export async function StoryHeader({ project, story }: StoryHeaderProps) {
+  const { caseSection, getCategoryName, site, storyTexts } = await getContent();
   const facts = [
     [storyTexts.clientLabel, project.client],
     [storyTexts.serviceLabel, getCategoryName(project.service)],

@@ -1,0 +1,137 @@
+import * as source from "../id/consultation";
+import type { CaseStudy, Faq, Feature, NavLink, SampleFlag } from "../types";
+import { websitePackages } from "./packages";
+import { appServices, consultation } from "./services";
+
+const [desktop, web, mobile, custom] = appServices;
+
+export const consultationHero = {
+  title: "Decide on the right system before you build it",
+  description:
+    "We study how you work, then give a clear recommendation: what you need, what it costs, and where to start.",
+  objectLabel: "3D planning board, speech bubble, and magnifying glass",
+} as const;
+
+export const consultationGuide = {
+  title: "Which application do you need?",
+  description: "Start from the problem. Choose the one closest to your situation.",
+  items: [
+    {
+      situation: "My business has no website yet, or the website is outdated",
+      answer: { label: websitePackages.name, href: websitePackages.href },
+    },
+    {
+      situation: "The cashier or warehouse must keep running even when the internet is down",
+      answer: { label: desktop.name, href: desktop.href },
+    },
+    {
+      situation: "Several branches need to see the same data",
+      answer: { label: web.name, href: web.href },
+    },
+    {
+      situation: "Customers want to order by phone, or the team works in the field",
+      answer: { label: mobile.name, href: mobile.href },
+    },
+    {
+      situation: "We already use several applications, but they are not connected",
+      answer: { label: custom.name, href: custom.href },
+    },
+    {
+      situation: "There is more than one problem, or you are still unsure",
+      answer: { label: "Talk to us first", href: "#kontak" },
+      isUndecided: true,
+    },
+  ],
+} as const satisfies {
+  title: string;
+  description: string;
+  items: readonly { situation: string; answer: NavLink; isUndecided?: boolean }[];
+};
+
+export const consultationWork = {
+  title: "What we work on with you",
+  illustrationLabel: "Sample recommendation document with priorities and an estimated budget",
+  items: [
+    {
+      title: "Mapping your workflow",
+      description: "We look at how data moves and where work gets stuck.",
+    },
+    {
+      title: "Assessing your existing systems",
+      description: "Which ones are still fit for use, need fixing, or should be replaced.",
+    },
+    {
+      title: "Preparing a plan and budget",
+      description: "Split into phases so the cost stays manageable.",
+    },
+    {
+      title: "Guiding your choice of technology",
+      description: "Buying something ready-made or building your own, with the reasons why.",
+    },
+  ],
+} as const satisfies { title: string; illustrationLabel: string; items: readonly Feature[] };
+
+export const consultationResults = {
+  ...source.consultationResults,
+  title: "What you get from the consultation",
+  sampleNote: "Sample list. It will be adjusted to Kuadran's consulting service.",
+  items: [
+    { title: "Workflow map", description: "A picture of your current process" },
+    { title: "List of obstacles", description: "Ordered from the most costly" },
+    { title: "System recommendation", description: "The type of application that fits, and why" },
+    { title: "Order of work", description: "What comes first and what can wait" },
+    { title: "Cost estimate", description: "A budget range for each phase" },
+    { title: "Time estimate", description: "When each part can start being used" },
+  ],
+} as const satisfies SampleFlag & {
+  title: string;
+  sampleNote: string;
+  items: readonly Feature[];
+};
+
+export const consultationSteps = {
+  title: "Free consultation for every customer",
+  steps: [
+    {
+      title: "Send the form",
+      description: "Tell us about your business and the problem you want to solve.",
+    },
+    {
+      title: "Talk to our team",
+      description: "We ask and listen, by phone or in person.",
+    },
+    {
+      title: "Receive a recommendation",
+      description: "You know which type of system fits and the first step to take.",
+    },
+  ],
+  closing: "There is no consultation fee and no obligation to continue to a project.",
+} as const satisfies { title: string; steps: readonly Feature[]; closing: string };
+
+export const consultationCase = {
+  ...source.consultationCase,
+  problem:
+    "Stock and sales data never matched, so the company planned to replace its entire system.",
+  solution:
+    "After a review, the old applications proved still sound. All that was missing was a link between the cashier and the warehouse.",
+} as const satisfies CaseStudy;
+
+export const consultationFaq = {
+  title: `Questions about ${consultation.name}`,
+  items: [
+    {
+      question: "Do I have to build the application with Kuadran?",
+      answer: "No. After the consultation, you are free to decide your next step.",
+    },
+    {
+      question: "What should I prepare?",
+      answer:
+        "Just tell us about the work that causes the most trouble. Samples of the files or reports you use now will help.",
+    },
+    {
+      question: "I already have an IT team. Is this still useful?",
+      answer:
+        "Yes. We work alongside your team, for example to assess an old system or prepare a development plan.",
+    },
+  ],
+} as const satisfies { title: string; items: readonly Faq[] };

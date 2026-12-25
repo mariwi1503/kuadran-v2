@@ -1,6 +1,6 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { aboutTeam } from "@/content/about";
+import { getContent } from "@/content/get-content";
 import { TeamBox } from "./team-box";
 import { TeamConnector } from "./team-connector";
 
@@ -9,7 +9,8 @@ const rowClasses =
 /** Selebar satu dari empat kolom, dengan jarak antarkolom 24px. */
 const columnClasses = "tablet:w-[calc(25%-18px)]";
 
-export function TeamStructure() {
+export async function TeamStructure() {
+  const { aboutTeam } = await getContent();
   const { title, description, board, lead, divisions, units } = aboutTeam;
 
   return (

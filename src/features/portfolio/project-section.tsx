@@ -1,16 +1,19 @@
 import { SampleNote } from "@/components/shared/sample-note";
 import { Section } from "@/components/ui/section";
-import { caseSection, projects } from "@/content/projects";
+import { getContent } from "@/content/get-content";
 import { LeadProject } from "./lead-project";
 import { ProjectBrowser } from "./project-browser";
 import { ProjectCard } from "./project-card";
 
-const [lead, ...others] = projects;
-
-export function ProjectSection() {
+export async function ProjectSection() {
+  const { caseSection, projectCategories, projectList, projects } = await getContent();
+  const [lead, ...others] = projects;
   return (
     <Section id="proyek" spacing="listing">
       <ProjectBrowser
+        categories={projectCategories}
+        filterLabel={projectList.filterLabel}
+        allLabel={projectList.allLabel}
         note={
           <SampleNote
             isSample={projects.some((project) => project.isSample)}

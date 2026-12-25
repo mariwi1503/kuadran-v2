@@ -32,7 +32,7 @@ function paintPlan({ context, fill, box, text }: Painter, width: number, height:
   };
 
   fill(0, 0, width, height, white);
-  text("Rencana sistem", 22, 34, 21, ink);
+  text({ id: "Rencana sistem", en: "System plan" }, 22, 34, 21, ink);
   box(22, 54, 130, 8, 4, mid);
 
   const steps = [
@@ -54,9 +54,9 @@ function paintPlan({ context, fill, box, text }: Painter, width: number, height:
   ]);
 
   const rows = [
-    { label: "Masalah", color: red, length: 150 },
-    { label: "Prioritas", color: red, length: 104 },
-    { label: "Anggaran", color: mid, length: 128 },
+    { label: { id: "Masalah", en: "Problem" }, color: red, length: 150 },
+    { label: { id: "Prioritas", en: "Priority" }, color: red, length: 104 },
+    { label: { id: "Anggaran", en: "Budget" }, color: mid, length: 128 },
   ];
   rows.forEach(({ label, color, length }, index) => {
     const y = 226 + index * 34;
@@ -148,9 +148,9 @@ function createMagnifier({ cherry, ink: dark }: DeviceMaterials): Group {
 }
 
 /** Papan rencana dengan balon percakapan dan kaca pembesar yang menelusurinya. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const board = createSlab({
     width: 3.66,

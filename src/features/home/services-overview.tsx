@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { homeServices } from "@/content/home";
-import { appServices } from "@/content/services";
+import { getContent } from "@/content/get-content";
 import { ConsultationCard } from "./consultation-card";
 
-export function ServicesOverview() {
+export async function ServicesOverview() {
+  const { appServices, homeServices } = await getContent();
   return (
     <Section tone="graphite">
       <Heading className="max-w-[900px]">{homeServices.title}</Heading>

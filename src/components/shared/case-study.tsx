@@ -2,14 +2,14 @@ import Image from "next/image";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { caseSection, getProject } from "@/content/projects";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 import type { CaseStudy as CaseStudyContent } from "@/content/types";
 import { CaseResult } from "./case-result";
 import { SampleNote } from "./sample-note";
 
 /** Bagian "Contoh kasus" di Konsultasi IT dan halaman layanan. */
-export function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
+export async function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
+  const { caseSection, getProject, site } = await getContent();
   const project = getProject(slug);
   const details = [
     [caseSection.problemLabel, problem],

@@ -2,18 +2,22 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { quadrantServices } from "@/content/services";
-import { homeHero } from "@/content/home";
+import type { Content } from "@/content/types";
 import { HeroCanvas } from "@/three/hero-canvas";
 import { LogoFallback } from "./logo-fallback";
 import { ServicePicks } from "./service-picks";
 
-/** Blok merah di logo mewakili layanan terakhir, Custom App. */
-const initialIndex = quadrantServices.length - 1;
+interface HeroStageProps {
+  children: ReactNode;
+  services: Content["quadrantServices"];
+  servicesLabel: string;
+  objectLabel: string;
+}
 
 /** Menghubungkan logo 3D dengan daftar layanan: menyorot yang satu menggerakkan yang lain. */
-export function HeroStage({ children }: { children: ReactNode }) {
-  const [activeIndex, setActiveIndex] = useState(initialIndex);
+export function HeroStage({ children, services, servicesLabel, objectLabel }: HeroStageProps) {
+  // Blok merah di logo mewakili layanan terakhir, Custom App.
+  const [activeIndex, setActiveIndex] = useState(services.length - 1);
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
 
   const choose = (index: number) => {
@@ -30,7 +34,7 @@ export function HeroStage({ children }: { children: ReactNode }) {
       <div className="relative h-[clamp(350px,92vw,520px)] mask-[linear-gradient(#000_82%,transparent)] tablet:absolute tablet:inset-[0_0_84px_43%] tablet:h-auto tablet:mask-none desktop:inset-[0_0_108px]">
         <HeroCanvas
           object="logo"
-          label={homeHero.objectLabel}
+          label={objectLabel}
           fallback={<LogoFallback />}
           showFallbackWhileLoading
           activeIndex={activeIndex}
@@ -39,6 +43,8 @@ export function HeroStage({ children }: { children: ReactNode }) {
       </div>
       {children}
       <ServicePicks
+        services={services}
+        label={servicesLabel}
         highlightedIndex={highlightedIndex}
         onChoose={choose}
         onRelease={() => setHighlightedIndex(null)}

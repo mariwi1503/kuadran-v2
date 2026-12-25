@@ -88,14 +88,14 @@ function createPin(material: Material): Mesh {
 function paintLabel({ fill, text }: Painter, width: number, height: number) {
   fill(0, 0, width, height, palette.white);
   text("Batam", 15, 21, 19, palette.ink);
-  text("Kantor kami", 15, 42, 12.5, palette.muted, 500);
+  text({ id: "Kantor kami", en: "Our office" }, 15, 42, 12.5, palette.muted, 500);
 }
 
 /** Peta Indonesia dari blok kecil, dengan penanda di Batam. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const { shell, ink, cherry } = createDeviceMaterials();
   ink.dispose();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
   const root = new Group();
 
   const tiles = new InstancedMesh(

@@ -1,15 +1,15 @@
-import { inquiryMessage } from "@/content/inquiry";
-import { site } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp-url";
+import type { InquiryContent } from "./inquiry-content";
 
 /** Menyusun isian formulir menjadi satu pesan, lalu membuat tautan untuk tiap saluran. */
-export function buildInquiryUrls(form: FormData) {
+export function buildInquiryUrls(form: FormData, { site, inquiryMessage }: InquiryContent) {
+  const { labels } = inquiryMessage;
   const read = (name: string) => String(form.get(name) ?? "").trim();
   const details = [
-    ["Nama", read("name")],
-    ["Perusahaan", read("company")],
-    ["WhatsApp", read("whatsapp")],
-    ["Kebutuhan", read("need")],
+    [labels.name, read("name")],
+    [labels.company, read("company")],
+    [labels.whatsapp, read("whatsapp")],
+    [labels.need, read("need")],
   ]
     .filter(([, value]) => value)
     .map(([label, value]) => `${label}: ${value}`);

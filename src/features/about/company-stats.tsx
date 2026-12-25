@@ -1,8 +1,9 @@
 import { Stats } from "@/components/shared/stats";
 import { Section } from "@/components/ui/section";
-import { companyStats } from "@/content/company";
+import { getContent } from "@/content/get-content";
 
-export function CompanyStats() {
+export async function CompanyStats() {
+  const { companyStats } = await getContent();
   return (
     <Section spacing="compact">
       <div className="mt-11 tablet:mt-0">

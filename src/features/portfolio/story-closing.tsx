@@ -1,12 +1,11 @@
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
-import { storyTexts } from "@/content/portfolio";
-import { appServices } from "@/content/services";
-import { site } from "@/content/site";
+import { getContent } from "@/content/get-content";
 import type { ProjectCategory } from "@/content/types";
 
 /** Ajakan melihat layanan terkait. */
-export function StoryClosing({ category }: { category: ProjectCategory }) {
+export async function StoryClosing({ category }: { category: ProjectCategory }) {
+  const { appServices, site, storyTexts } = await getContent();
   const { question, serviceAction, moreAction } = storyTexts;
   const service = appServices.find((item) => item.id === category);
 

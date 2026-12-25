@@ -18,14 +18,19 @@ function paintReport(painter: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
   fill(0, 0, 92, height, ink);
   logo(46, 30, 15, white);
-  ["Beranda", "Pesanan", "Stok", "Laporan"].forEach((label, index) => {
+  [
+    { id: "Beranda", en: "Home" },
+    { id: "Pesanan", en: "Orders" },
+    { id: "Stok", en: "Stock" },
+    { id: "Laporan", en: "Reports" },
+  ].forEach((label, index) => {
     if (index === 3) box(8, 62 + index * 30, 76, 24, 4, red);
     text(label, 17, 74 + index * 30, 11.5, white, 500);
   });
 
-  text("Laporan", 112, 26, 18, ink);
+  text({ id: "Laporan", en: "Reports" }, 112, 26, 18, ink);
   box(330, 14, 64, 24, 4, red);
-  text("Unduh", 344, 26, 11.5, white);
+  text({ id: "Unduh", en: "Export" }, 344, 26, 11.5, white);
   box(112, 50, 176, 112, 6, soft);
   bars(122, 62, 156, 90, [0.4, 0.55, 0.48, 0.7, 0.62, 0.95, 0.78]);
 
@@ -84,9 +89,9 @@ function createKeyboard({ shell, ink: dark, cherry }: ReturnType<typeof createDe
 }
 
 /** Monitor dengan papan ketik dan tetikus. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const monitor = createSlab({
     width: 4.34,

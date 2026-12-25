@@ -1,14 +1,21 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent, PointerEvent } from "react";
 import { cn } from "@/lib/cn";
+import { useOutsidePress } from "@/lib/use-outside-press";
 import { ChevronIcon } from "./chevron-icon";
 import { isServicesPath } from "./is-services-path";
 import { activeUnderline } from "./nav-link";
+import type { NavigationContent } from "./navigation-content";
 import { ServiceLinks } from "./service-links";
 
-export function ServicesMenu({ pathname }: { pathname: string }) {
+interface ServicesMenuProps {
+  content: NavigationContent;
+  pathname: string;
+}
+
+export function ServicesMenu({ content, pathname }: ServicesMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -16,16 +23,7 @@ export function ServicesMenu({ pathname }: { pathname: string }) {
   const panelId = useId();
 
   // Di layar sentuh tidak ada pointerleave, jadi ketukan di luar menu yang menutupnya.
-  useEffect(() => {
-    if (!isOpen) return;
-    const closeOnOutsidePress = (event: globalThis.PointerEvent) => {
-      if (event.target instanceof Node && !rootRef.current?.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", closeOnOutsidePress);
-    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
-  }, [isOpen]);
+  useOutsidePress(rootRef, isOpen, () => setIsOpen(false));
 
   const handleHover = (event: PointerEvent, hovered: boolean) => {
     if (event.pointerType !== "mouse") return;
@@ -63,10 +61,10 @@ export function ServicesMenu({ pathname }: { pathname: string }) {
         aria-controls={panelId}
         className={cn(
           "inline-flex min-h-11 items-center gap-2 text-base leading-[normal]",
-          isServicesPath(pathname) && activeUnderline,
+          isServicesPath(pathname, content) && activeUnderline,
         )}
       >
-        Layanan
+        {content.navigation.servicesLabel}
         <ChevronIcon />
       </button>
       <div
@@ -74,7 +72,12 @@ export function ServicesMenu({ pathname }: { pathname: string }) {
         hidden={!isOpen}
         className="absolute top-full right-0 w-87.5 border border-t-3 border-line-panel border-t-brand bg-white pb-2.5"
       >
-        <ServiceLinks layout="dropdown" pathname={pathname} onNavigate={() => setIsOpen(false)} />
+        <ServiceLinks
+          content={content}
+          layout="dropdown"
+          pathname={pathname}
+          onNavigate={() => setIsOpen(false)}
+        />
       </div>
     </div>
   );

@@ -1,3 +1,8 @@
+import type { Locale } from "@/lib/locale";
+
+/** Tulisan yang sama di semua bahasa, atau satu tulisan untuk tiap bahasa. */
+type ScreenText = string | Readonly<Record<Locale, string>>;
+
 /** Warna gambar di layar benda 3D. Canvas 2D tidak bisa membaca token CSS secara langsung. */
 export const palette = {
   red: "#c80404",
@@ -16,7 +21,7 @@ export function getFontFamily(): string {
 }
 
 /** Alat gambar kecil yang dipakai semua layar di benda 3D. */
-export function createPainter(context: CanvasRenderingContext2D) {
+export function createPainter(context: CanvasRenderingContext2D, locale: Locale) {
   const family = getFontFamily();
 
   const fill = (x: number, y: number, width: number, height: number, color: string) => {
@@ -46,7 +51,7 @@ export function createPainter(context: CanvasRenderingContext2D) {
   };
 
   const text = (
-    value: string,
+    value: ScreenText,
     x: number,
     y: number,
     size: number,
@@ -56,7 +61,7 @@ export function createPainter(context: CanvasRenderingContext2D) {
     context.fillStyle = color;
     context.font = `${weight} ${size}px ${family}`;
     context.textBaseline = "middle";
-    context.fillText(value, x, y);
+    context.fillText(typeof value === "string" ? value : value[locale], x, y);
   };
 
   /** Logo Kuadran kecil. */

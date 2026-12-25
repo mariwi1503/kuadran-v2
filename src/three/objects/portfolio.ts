@@ -44,7 +44,7 @@ function paintList(painter: Painter, width: number, height: number) {
 function paintReport(painter: Painter, width: number, height: number) {
   const { context, text, box, bars } = painter;
   paintWindow(painter, width, height, ink);
-  text("Laporan", 16, 56, 16, ink);
+  text({ id: "Laporan", en: "Reports" }, 16, 56, 16, ink);
   box(16, 74, 178, 112, 6, soft);
   bars(24, 86, 162, 92, [0.35, 0.5, 0.45, 0.7, 0.95, 0.8]);
 
@@ -65,7 +65,7 @@ function paintReport(painter: Painter, width: number, height: number) {
 function paintMap(painter: Painter, width: number, height: number) {
   const { context, text, fill, dot } = painter;
   paintWindow(painter, width, height, red);
-  text("Proyek kami", 16, 56, 16, ink);
+  text({ id: "Proyek kami", en: "Our projects" }, 16, 56, 16, ink);
 
   context.save();
   context.beginPath();
@@ -100,7 +100,7 @@ function paintMap(painter: Painter, width: number, height: number) {
 function paintTasks({ fill, text, box }: Painter, width: number, height: number) {
   fill(0, 0, width, height, white);
   fill(0, 0, width, 48, ink);
-  text("Tugas", 12, 30, 13, white);
+  text({ id: "Tugas", en: "Tasks" }, 12, 30, 13, white);
   [0, 36, 72, 108].forEach((y, index) => {
     box(9, 58 + y, width - 18, 30, 5, soft);
     box(15, 64 + y, 18, 18, 4, index ? ink : red);
@@ -109,9 +109,9 @@ function paintTasks({ fill, text, box }: Painter, width: number, height: number)
 }
 
 /** Tiga jendela aplikasi bertumpuk yang merenggang, dengan satu ponsel di depannya. */
-export const createObject: CreateHeroObject = ({ requestRender }) => {
+export const createObject: CreateHeroObject = (context) => {
   const materials = createDeviceMaterials();
-  const { createScreen, dispose } = createScreenFactory(requestRender);
+  const { createScreen, dispose } = createScreenFactory(context);
 
   const windows = [paintList, paintReport, paintMap].map((paint) => {
     const group = new Group();

@@ -1,8 +1,9 @@
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
-import { aboutValues } from "@/content/about";
+import { getContent } from "@/content/get-content";
 
-export function CompanyValues() {
+export async function CompanyValues() {
+  const { aboutValues } = await getContent();
   return (
     <Section tone="brandDark" spacing="spacious">
       <Heading className="max-w-225">{aboutValues.title}</Heading>

@@ -1,22 +1,30 @@
 import Link from "next/link";
 import { ServiceIcon } from "@/components/shared/service-icon";
-import { quadrantServices } from "@/content/services";
+import type { Content } from "@/content/types";
 import { cn } from "@/lib/cn";
 
 interface ServicePicksProps {
+  services: Content["quadrantServices"];
+  label: string;
   highlightedIndex: number | null;
   onChoose: (index: number) => void;
   onRelease: () => void;
 }
 
-export function ServicePicks({ highlightedIndex, onChoose, onRelease }: ServicePicksProps) {
+export function ServicePicks({
+  services,
+  label,
+  highlightedIndex,
+  onChoose,
+  onRelease,
+}: ServicePicksProps) {
   return (
     <div
       role="group"
-      aria-label="Layanan utama"
+      aria-label={label}
       className="relative z-2 grid grid-cols-2 bg-graphite text-white tablet:grid-cols-4"
     >
-      {quadrantServices.map((service, index) => (
+      {services.map((service, index) => (
         <Link
           key={service.id}
           href={service.href}

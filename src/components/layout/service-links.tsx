@@ -1,7 +1,7 @@
 import { ServiceIcon } from "@/components/shared/service-icon";
-import { websitePackages } from "@/content/packages";
-import { appServices, consultation } from "@/content/services";
 import { formatPrice } from "@/lib/format-price";
+import { getPathLocale } from "@/lib/locale";
+import type { NavigationContent } from "./navigation-content";
 import { ServiceLink } from "./service-link";
 
 /** Susunan isi menu: dropdown di navbar lengkap, atau daftar di dalam menu ponsel dan tablet. */
@@ -20,12 +20,15 @@ const layouts = {
 } as const;
 
 interface ServiceLinksProps {
+  content: NavigationContent;
   layout: keyof typeof layouts;
   pathname: string;
   onNavigate: () => void;
 }
 
-export function ServiceLinks({ layout, pathname, onNavigate }: ServiceLinksProps) {
+export function ServiceLinks({ content, layout, pathname, onNavigate }: ServiceLinksProps) {
+  const { navigation, consultation, appServices, websitePackages } = content;
+  const price = formatPrice(websitePackages.startingPrice, getPathLocale(pathname));
   const classes = layouts[layout];
   const common = { pathname, onClick: onNavigate };
 
@@ -55,7 +58,7 @@ export function ServiceLinks({ layout, pathname, onNavigate }: ServiceLinksProps
         {...common}
         href={websitePackages.href}
         name={websitePackages.name}
-        tagline={`Mulai ${formatPrice(websitePackages.startingPrice)}`}
+        tagline={`${navigation.priceLabel} ${price}`}
         icon={<BrowserIcon />}
         className={classes.website}
       />
