@@ -4,6 +4,7 @@ import { Assistant } from "@/components/layout/assistant";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { PriceBar } from "@/components/layout/price-bar";
+import { assistant } from "@/content/assistant";
 import { site } from "@/content/site";
 import { poppins, unbounded } from "./fonts";
 import "./globals.css";
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <Assistant />
+        {assistant.isEnabled && <Assistant />}
       </body>
     </html>
   );

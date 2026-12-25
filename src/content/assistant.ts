@@ -9,6 +9,8 @@ const [desktop, web, mobile, custom] = quadrantServices;
 const toLink = ({ name, href }: { name: string; href: string }) => ({ label: name, href });
 
 export const assistant = {
+  /** Disembunyikan sementara. Ubah ke true untuk menampilkan lagi tombol tanya jawab. */
+  isEnabled: false,
   name: "Tanya Kuadran",
   /** Sapaan di balon samping robot. */
   bubble: "Halo! Ada yang bisa kami bantu?",
