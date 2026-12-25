@@ -44,6 +44,8 @@ export const homeProblems = {
 
 export const homeServices = {
   title: "Dari saran sampai aplikasi yang siap dipakai",
+  description:
+    "Tidak ada aplikasi yang sama untuk semua orang. Semuanya kami buat mengikuti cara kerja Anda.",
   consultation: {
     description: "Mulai dari sini kalau Anda belum tahu pasti apa yang dibutuhkan.",
     points: [
@@ -67,10 +69,6 @@ export const homeServices = {
       description: "Untuk pelanggan dan tim lapangan",
       examples: "Contoh: pemesanan, pelacakan kurir, absensi",
     },
-    custom: {
-      description: "Saat aplikasi jadi tidak ada yang pas",
-      examples: "Contoh: alur persetujuan, integrasi sistem, proses khusus",
-    },
     ai: {
       description: "Aplikasi yang dibantu kecerdasan buatan",
       examples: "Contoh: asisten chat, baca dokumen, ringkasan laporan",
@@ -81,7 +79,7 @@ export const homeServices = {
 export const homeAi = {
   title: "AI untuk pekerjaan yang berulang",
   description: "Dibangun sebagai aplikasi baru, atau ditambahkan ke sistem yang sudah Anda pakai.",
-  actionLabel: "Selengkapnya tentang AI App",
+  actionLabel: "Selengkapnya tentang Aplikasi AI",
   items: [
     {
       title: "Menjawab pertanyaan pelanggan",
@@ -113,15 +111,10 @@ export const homePromo = {
 export const homeCases = {
   title: "Hasil yang terasa di pekerjaan sehari-hari",
   actionLabel: "Lihat semua portofolio",
-  sampleNote: "Data contoh. Nama, angka, dan gambar akan diganti dengan proyek asli.",
-  lead: {
-    slug: "laporan-keuangan-properti",
-    description:
-      "Data penjualan unit dan keuangan yang tadinya terpisah kini masuk ke satu aplikasi desktop.",
-  },
-  others: ["pelacakan-kurir", "layanan-daring"],
+  lead: { slug: "oniq-property" },
+  others: ["e-samsat-kepri", "e-pendapatan"],
 } as const satisfies {
-  lead: { slug: ProjectSlug; description: string };
+  lead: { slug: ProjectSlug };
   others: readonly ProjectSlug[];
   [key: string]: unknown;
 };

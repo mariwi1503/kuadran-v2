@@ -3,7 +3,7 @@ import type { CaseStudy, Faq, Feature, NavLink, SampleFlag } from "../types";
 import { websitePackages } from "./packages";
 import { appServices, consultation } from "./services";
 
-const [desktop, web, mobile, custom] = appServices;
+const [desktop, web, mobile, ai] = appServices;
 
 export const consultationHero = {
   title: "Decide on the right system before you build it",
@@ -33,11 +33,11 @@ export const consultationGuide = {
       answer: { label: mobile.name, href: mobile.href },
     },
     {
-      situation: "We already use several applications, but they are not connected",
-      answer: { label: custom.name, href: custom.href },
+      situation: "The team keeps answering the same questions, or copies documents one by one",
+      answer: { label: ai.name, href: ai.href },
     },
     {
-      situation: "There is more than one problem, or you are still unsure",
+      situation: "Several applications are not connected, or you are still unsure",
       answer: { label: "Talk to us first", href: "#kontak" },
       isUndecided: true,
     },
@@ -110,10 +110,9 @@ export const consultationSteps = {
 
 export const consultationCase = {
   ...source.consultationCase,
-  problem:
-    "Stock and sales data never matched, so the company planned to replace its entire system.",
+  need: "An accounting application that fits in with the system the company already used.",
   solution:
-    "After a review, the old applications proved still sound. All that was missing was a link between the cashier and the warehouse.",
+    "Oniq Accounting was connected to the existing system, and can be extended to areas beyond finance.",
 } as const satisfies CaseStudy;
 
 export const consultationFaq = {
@@ -132,6 +131,21 @@ export const consultationFaq = {
       question: "I already have an IT team. Is this still useful?",
       answer:
         "Yes. We work alongside your team, for example to assess an old system or prepare a development plan.",
+    },
+    {
+      question: "Is it more expensive than a ready-made application?",
+      answer:
+        "The initial cost is usually higher. In return, you don't pay for features you don't use or change how your team works.",
+    },
+    {
+      question: "Can we start with a small part?",
+      answer:
+        "Yes, and we often recommend it. The most urgent process is finished first, and other parts follow.",
+    },
+    {
+      question: "What about the applications we already use?",
+      answer:
+        "We review them first. If they are still sound, we connect them. If not, we move the data to the new system.",
     },
   ],
 } as const satisfies { title: string; items: readonly Faq[] };

@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <StorySummary problem={story.problem} solution={story.solution} />
       <StoryScreens screens={story.screens} />
       <StoryResults results={story.results} />
-      <StoryClosing category={project.service} />
+      <StoryClosing categories={project.categories} />
       <ContactSection />
     </>
   );

@@ -3,7 +3,7 @@ import type { ProjectSlug } from "./projects";
 import { appServices, consultation } from "./services";
 import type { CaseStudy, Faq, Feature, NavLink, SampleFlag } from "../types";
 
-const [desktop, web, mobile, custom] = appServices;
+const [desktop, web, mobile, ai] = appServices;
 
 export const consultationHero = {
   title: "Tentukan sistem yang tepat sebelum membangunnya",
@@ -33,11 +33,12 @@ export const consultationGuide = {
       answer: { label: mobile.name, href: mobile.href },
     },
     {
-      situation: "Sudah memakai beberapa aplikasi, tetapi tidak saling terhubung",
-      answer: { label: custom.name, href: custom.href },
+      situation:
+        "Tim menjawab pertanyaan yang sama terus-menerus, atau menyalin dokumen satu per satu",
+      answer: { label: ai.name, href: ai.href },
     },
     {
-      situation: "Masalahnya lebih dari satu, atau Anda masih ragu",
+      situation: "Beberapa aplikasi tidak saling terhubung, atau Anda masih ragu",
       answer: { label: "Konsultasikan dulu", href: "#kontak" },
       isUndecided: true,
     },
@@ -109,11 +110,10 @@ export const consultationSteps = {
 } as const satisfies { title: string; steps: readonly Feature[]; closing: string };
 
 export const consultationCase = {
-  slug: "integrasi-ritel",
-  problem:
-    "Data stok dan penjualan tidak pernah cocok, sehingga perusahaan berencana mengganti seluruh sistemnya.",
+  slug: "oniq-accounting",
+  need: "Aplikasi akuntansi yang menyatu dengan sistem yang sudah dipakai perusahaan.",
   solution:
-    "Setelah diperiksa, aplikasi lamanya masih layak. Yang kurang hanya penghubung antara kasir dan gudang.",
+    "Oniq Accounting dihubungkan dengan sistem lama, dan bisa dikembangkan ke bagian lain di luar keuangan.",
 } as const satisfies CaseStudy & { slug: ProjectSlug };
 
 export const consultationFaq = {
@@ -132,6 +132,21 @@ export const consultationFaq = {
       question: "Saya sudah punya tim IT. Apakah tetap berguna?",
       answer:
         "Ya. Kami bekerja bersama tim Anda, misalnya untuk menilai sistem lama atau menyusun rencana pengembangan.",
+    },
+    {
+      question: "Apakah lebih mahal daripada aplikasi jadi?",
+      answer:
+        "Biaya awalnya biasanya lebih besar. Sebagai gantinya, Anda tidak membayar fitur yang tidak dipakai atau mengubah cara kerja tim.",
+    },
+    {
+      question: "Bisakah mulai dari bagian kecil dulu?",
+      answer:
+        "Bisa, dan sering kami sarankan. Satu proses yang paling mendesak diselesaikan dulu, lalu bagian lain menyusul.",
+    },
+    {
+      question: "Bagaimana dengan aplikasi yang sudah kami pakai?",
+      answer:
+        "Kami periksa dulu. Kalau masih layak, kami hubungkan. Kalau tidak, datanya kami pindahkan ke sistem baru.",
     },
   ],
 } as const satisfies { title: string; items: readonly Faq[] };

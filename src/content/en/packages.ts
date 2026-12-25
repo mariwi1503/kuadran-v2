@@ -169,10 +169,10 @@ export const packagesFaq = {
         "That price covers the package contents above. If you need extra pages or features, we tell you the cost before we start. For larger needs, there is the Custom package.",
     },
     {
-      question: "How is this different from a Web App?",
+      question: "How is this different from a web app?",
       answer: [
-        "A website introduces your business. A Web App is for getting work done, such as recording orders or viewing reports. We cover those needs in our ",
-        { label: "Web App service", href: appServices[1].href },
+        "A website introduces your business. A web app is for getting work done, such as recording orders or viewing reports. We cover those needs in our ",
+        { label: "Web Apps service", href: appServices[1].href },
         ".",
       ],
     },

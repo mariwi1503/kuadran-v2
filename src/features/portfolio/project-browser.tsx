@@ -8,18 +8,16 @@ import { cn } from "@/lib/cn";
 /** Kartu dibuat di server. Komponen ini hanya memilih mana yang tampil. */
 interface ProjectItem {
   id: string;
-  service: ProjectCategory;
+  categories: readonly ProjectCategory[];
   card: ReactNode;
 }
 
 interface ProjectBrowserProps {
-  categories: Content["projectCategories"];
+  categories: readonly Content["projectCategories"][number][];
   filterLabel: string;
   allLabel: string;
   lead: ProjectItem;
   items: readonly ProjectItem[];
-  /** Tanda data contoh, di antara saringan dan daftar. */
-  note: ReactNode;
 }
 
 export function ProjectBrowser({
@@ -28,15 +26,14 @@ export function ProjectBrowser({
   allLabel,
   lead,
   items,
-  note,
 }: ProjectBrowserProps) {
   const filters = [{ id: "all", name: allLabel }, ...categories] as const;
   const [active, setActive] = useState<ProjectCategory | "all">("all");
-  const isShown = (item: ProjectItem) => active === "all" || item.service === active;
+  const isShown = (item: ProjectItem) => active === "all" || item.categories.includes(active);
 
   return (
     <>
-      <div role="group" aria-label={filterLabel} className="flex flex-wrap gap-2.5">
+      <div role="group" aria-label={filterLabel} className="mb-12 flex flex-wrap gap-2.5">
         {filters.map(({ id, name }) => (
           <button
             key={id}
@@ -54,7 +51,6 @@ export function ProjectBrowser({
           </button>
         ))}
       </div>
-      <div className="mb-12 pt-1">{note}</div>
       {isShown(lead) && lead.card}
       <div className="grid gap-x-7 gap-y-14 tablet:grid-cols-2 desktop:gap-x-14 desktop:gap-y-18">
         {items.filter(isShown).map((item) => (

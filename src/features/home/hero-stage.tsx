@@ -9,14 +9,14 @@ import { ServicePicks } from "./service-picks";
 
 interface HeroStageProps {
   children: ReactNode;
-  services: Content["quadrantServices"];
+  services: Content["appServices"];
   servicesLabel: string;
   objectLabel: string;
 }
 
 /** Menghubungkan logo 3D dengan daftar layanan: menyorot yang satu menggerakkan yang lain. */
 export function HeroStage({ children, services, servicesLabel, objectLabel }: HeroStageProps) {
-  // Blok merah di logo mewakili layanan terakhir, Custom App.
+  // Blok merah di logo mewakili layanan terakhir, Aplikasi AI.
   const [activeIndex, setActiveIndex] = useState(services.length - 1);
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null);
 

@@ -1,21 +1,19 @@
-import { getProject } from "./projects";
-import { consultation, quadrantServices } from "./services";
+import { appServices } from "./services";
 import type { ProjectCategory, ProjectStory } from "../types";
 
 export const portfolioHero = {
   title: "Masalah yang sudah kami bantu selesaikan",
   description:
-    "Dari laporan yang terlambat sampai kiriman yang sulit dilacak. Lihat apa yang kami buat dan apa yang berubah setelahnya.",
+    "Dari pajak kendaraan sampai pengiriman barang. Lihat aplikasi dan website yang sudah kami buat.",
   primaryAction: { label: "Lihat proyek", href: "#proyek" },
   secondaryAction: { label: "Konsultasi gratis", href: "#kontak" },
   objectLabel: "Susunan layar aplikasi web, desktop, dan ponsel 3D",
 } as const;
 
+/** Layanan yang bisa dimiliki proyek. Yang belum punya proyek tidak tampil di saringan. */
 export const projectCategories = [
-  // AI App ditambahkan setelah ada proyeknya, supaya saringannya tidak kosong.
-  ...quadrantServices.map(({ id, name }) => ({ id, name })),
+  ...appServices.map(({ id, name }) => ({ id, name })),
   { id: "website", name: "Website" },
-  { id: consultation.id, name: consultation.name },
 ] as const satisfies readonly { id: ProjectCategory; name: string }[];
 
 export function getCategoryName(id: ProjectCategory): string {
@@ -47,49 +45,11 @@ export const storyTexts = {
   moreAction: "Lihat proyek lain",
 } as const;
 
-const screenshot = { width: 1600, height: 892 } as const;
-
-/** Proyek yang punya halaman detail. Menambah cerita di sini otomatis membuat halamannya. */
-export const projectStories = [
-  {
-    slug: "laporan-keuangan-properti",
-    duration: "14 minggu",
-    users: "12 orang",
-    problem: [
-      "Penjualan unit, stok unit, dan keuangan dicatat di tiga file terpisah oleh bagian yang berbeda.",
-      "Setiap akhir bulan, angkanya harus dicocokkan satu per satu sebelum laporan bisa sampai ke pimpinan.",
-    ],
-    solution: [
-      "Satu aplikasi desktop yang dipakai bersama oleh bagian penjualan dan keuangan, terhubung lewat server kantor.",
-      "Begitu penjualan dicatat, status unit, jadwal cicilan, dan laporan keuangan ikut diperbarui.",
-    ],
-    screens: [
-      {
-        title: "Denah unit",
-        description: "Unit yang tersedia, dipesan, dan terjual terlihat sekaligus.",
-        image: {
-          src: "/images/projects/unit.png",
-          alt: "Layar denah dan status unit",
-          ...screenshot,
-        },
-      },
-      {
-        title: "Penjualan unit",
-        description: "Data pembeli dan jadwal cicilan dicatat satu kali.",
-        image: {
-          src: "/images/projects/penjualan.png",
-          alt: "Layar pencatatan penjualan unit",
-          ...screenshot,
-        },
-      },
-    ],
-    results: [
-      getProject("laporan-keuangan-properti").result,
-      { value: "3 file jadi 1", label: "sumber data penjualan, unit, dan keuangan" },
-      { value: "0 rekap ulang", label: "karena angka diambil langsung dari transaksi" },
-    ],
-  },
-] as const satisfies readonly ProjectStory[];
+/**
+ * Proyek yang punya halaman detail. Menambah cerita di sini otomatis membuat halamannya.
+ * Masih kosong karena lama pengerjaan, jumlah pengguna, dan hasil proyek asli belum ada.
+ */
+export const projectStories: readonly ProjectStory[] = [];
 
 export function findStory(slug: string): ProjectStory | undefined {
   return projectStories.find((story) => story.slug === slug);

@@ -3,113 +3,118 @@ import { projects as source } from "../id/projects";
 import type { Project } from "../types";
 
 const [
-  propertyReports,
-  customerPortal,
-  courierTracking,
-  procurement,
-  cafeCashier,
-  onlineService,
-  fieldAttendance,
-  fleet,
-  clinicWebsite,
-  promoWebsite,
-  retailIntegration,
+  oniqProperty,
+  eSamsatKepri,
+  ePendapatan,
+  deliveryManagementSystem,
+  kiepay,
+  multistudi,
+  siplaplus,
+  gorent,
+  getMove,
+  megold,
+  oniqAccounting,
+  inventorySoftware,
+  duniaKucing,
 ] = source;
 
 export const projects = [
   {
-    ...propertyReports,
-    client: "Property developer",
-    title: "Monthly reports no longer wait for manual recaps",
-    description: "Unit sales, unit stock, and finance go into one desktop application.",
-    result: { value: "5 days to 1 day", label: "to prepare the monthly report" },
-    image: { ...propertyReports.image, alt: "Sample financial report in a desktop application" },
-  },
-  {
-    ...customerPortal,
-    client: "Building materials distributor",
-    title: "Customers check their own orders and bills",
-    description: "A web portal for viewing order status, history, and payments.",
-    result: { value: "50% fewer", label: "questions about order status" },
-    image: { ...customerPortal.image, alt: "Orders and bills screen in the customer portal" },
-  },
-  {
-    ...courierTracking,
-    client: "Logistics company",
-    title: "See where a delivery is without calling the courier",
-    description: "A courier app for updating status, and tracking for customers.",
-    result: { value: "60% fewer", label: "calls asking about delivery status" },
+    ...oniqProperty,
+    client: "Kuadran product",
+    description:
+      "An integrated service for property developers. Property management, marketing, and business analysis in one cloud-based system.",
     image: {
-      ...courierTracking.image,
-      alt: "Sample courier and delivery tracking screens in a mobile app",
+      ...oniqProperty.image,
+      alt: "Oniq Property on several laptops, with its product packaging",
     },
   },
   {
-    ...procurement,
-    client: "Manufacturing company",
-    title: "Procurement approvals no longer get stuck on a desk",
-    description: "A staged approval flow that checks the budget automatically.",
-    result: { value: "2 weeks to 3 days", label: "to approve a procurement request" },
+    ...eSamsatKepri,
+    description:
+      "Vehicle tax payments through virtual accounts, Bukalapak, Tokopedia, Alfamart, and Indomaret.",
     image: {
-      ...procurement.image,
-      alt: "Sample procurement approval screen in a custom application",
+      ...eSamsatKepri.image,
+      alt: "Menu and vehicle tax detail screens in the E-Samsat Kepri app",
     },
   },
   {
-    ...cafeCashier,
-    client: "Café chain",
-    title: "Closing the till every night is now faster",
-    description: "Cashier, stock, and reports for every branch in one application.",
-    result: { value: "30 minutes to 5 minutes", label: "to close the till at each branch" },
-    image: { ...cafeCashier.image, alt: "Transaction screen in a cashier application" },
+    ...ePendapatan,
+    title: "E-Pendapatan, E-Monev, and E-Retribusi",
+    description:
+      "Revenue data, regional levies, and monitoring come straight from live transactions, so decisions can be made quickly.",
+    image: { ...ePendapatan.image, alt: "Regional revenue applications on laptops and monitors" },
   },
   {
-    ...onlineService,
-    client: "Government agency",
-    title: "Residents register from home, not at the counter",
-    description: "An online service for entering data, uploading files, and taking a queue number.",
-    result: { value: "3 out of 4", label: "registrations come in online" },
-    image: { ...onlineService.image, alt: "Sample online service screen in a web application" },
+    ...deliveryManagementSystem,
+    description:
+      "Delivery orders connected to a mobile app, so every transaction is scheduled and monitored.",
+    image: {
+      ...deliveryManagementSystem.image,
+      alt: "Delivery application on a laptop and two phones",
+    },
   },
   {
-    ...fieldAttendance,
-    client: "Contractor",
-    title: "Field attendance is recorded together with its location",
-    description: "Clock in by phone at the project site, visible to the office right away.",
-    result: { value: "2 days to 2 hours", label: "for the monthly attendance recap" },
-    image: { ...fieldAttendance.image, alt: "Clock-in screen and team attendance list on a phone" },
+    ...kiepay,
+    description:
+      "A payment app for Kienz members: phone credit, electricity, water, flight tickets, and train tickets.",
+    image: { ...kiepay.image, alt: "Welcome, main menu, and payment screens in the Kiepay app" },
   },
   {
-    ...fleet,
-    client: "Transport company",
-    title: "Fleet schedules and routes arranged on one screen",
-    description: "A system for managing trucks, routes, and daily delivery status.",
-    result: { value: "25% more", label: "deliveries completed every day" },
-    image: { ...fleet.image, alt: "Fleet map and today's deliveries screen" },
+    ...multistudi,
+    title: "Multistudi Academic System",
+    description: "Management of new students, payments, and academic activities for the school.",
+    image: { ...multistudi.image, alt: "School pages and the new student form on three monitors" },
   },
   {
-    ...clinicWebsite,
-    client: "Clinic",
-    title: "Patients find doctors' schedules without calling",
-    description: "A company profile with schedules, services, and an appointment button.",
-    result: { value: "Twice as many", label: "appointments made through the website" },
-    image: { ...clinicWebsite.image, alt: "Sample clinic website" },
+    ...siplaplus,
+    description:
+      "Electricity and water meter readings by barcode scan. Bills reach tenants right away.",
+    image: {
+      ...siplaplus.image,
+      alt: "Electricity usage, billing, and payment screens in the Siplaplus app",
+    },
   },
   {
-    ...promoWebsite,
-    client: "Retail shop",
-    title: "An opening promotion with a page of its own",
-    description: "A one-page landing page connected directly to WhatsApp.",
-    result: { value: "5 working days", label: "from order to going live" },
-    image: { ...promoWebsite.image, alt: "Sample promotional landing page" },
+    ...gorent,
+    description: "A marketplace for renting cars.",
+    image: { ...gorent.image, alt: "Car search, chat, and booking screens in the Gorent app" },
   },
   {
-    ...retailIntegration,
-    client: "Retail company",
-    title: "It turned out not everything had to be rebuilt",
-    description: "Our review found the old systems still sound. They only needed connecting.",
-    result: { value: "40% cheaper", label: "than the plan to rebuild" },
-    image: { ...retailIntegration.image, alt: "Connected cashier and warehouse applications" },
+    ...getMove,
+    client: "Kuadran product",
+    description:
+      "A city courier service for senders and businesses, delivering directly to the destination.",
+    image: {
+      ...getMove.image,
+      alt: "Courier booking and route tracking screens in the Get Move app",
+    },
+  },
+  {
+    ...megold,
+    description:
+      "Online gold buying and selling for the Bengkalis community, including installments and gold savings.",
+    image: {
+      ...megold.image,
+      alt: "Balance, price chart, and gold purchase screens in the Megold app",
+    },
+  },
+  {
+    ...oniqAccounting,
+    description:
+      "An accounting application connected to the system the company already used, and extendable beyond finance.",
+    image: { ...oniqAccounting.image, alt: "Accounting records on a laptop screen" },
+  },
+  {
+    ...inventorySoftware,
+    description:
+      "From stock control to direct sales for manufacturing and retail. The data can also be opened online.",
+    image: { ...inventorySoftware.image, alt: "Data list in a desktop application on a laptop" },
+  },
+  {
+    ...duniaKucing,
+    description: "A website with a creative, light, and elegant look.",
+    image: { ...duniaKucing.image, alt: "Several pages of the Dunia Kucing website" },
   },
 ] as const satisfies readonly Project[];
 
@@ -118,7 +123,6 @@ export const getProject = createProjectFinder(projects);
 export const caseSection = {
   title: "Case study",
   actionLabel: "See the full portfolio",
-  sampleNote: "Sample data. Stories, figures, and images will be replaced with real projects.",
-  problemLabel: "Problem",
+  needLabel: "Need",
   solutionLabel: "Solution",
 } as const;

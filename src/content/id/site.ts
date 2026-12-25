@@ -10,7 +10,7 @@ export const site = {
   address: ["Komp. Orchid Business Center", "Blok A2 No 10, Batam Center"],
   email: "info@kuadranteknologi.com",
   inquiryEmail: "info@kuadranteknologi.com",
-  whatsapp: "+62 8123 504 5466",
+  whatsapp: "+62 813 7202 8644",
   callCenterLabel: "Call center",
   callCenter: "(0778) 4169062",
   website: { label: "www.kuadranteknologi.com", href: "https://www.kuadranteknologi.com" },

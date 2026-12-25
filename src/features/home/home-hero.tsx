@@ -5,12 +5,12 @@ import { getContent } from "@/content/get-content";
 import { HeroStage } from "./hero-stage";
 
 export async function HomeHero() {
-  const { homeHero, quadrantServices, site } = await getContent();
+  const { appServices, homeHero, site } = await getContent();
   const { title, primaryAction, secondaryAction } = homeHero;
 
   return (
     <HeroStage
-      services={quadrantServices}
+      services={appServices}
       servicesLabel={homeHero.servicesLabel}
       objectLabel={homeHero.objectLabel}
     >

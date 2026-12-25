@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { SampleNote } from "@/components/shared/sample-note";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
 import { TextLink } from "@/components/ui/text-link";
@@ -12,10 +11,10 @@ interface StoryHeaderProps {
 }
 
 export async function StoryHeader({ project, story }: StoryHeaderProps) {
-  const { caseSection, getCategoryName, site, storyTexts } = await getContent();
+  const { getCategoryName, site, storyTexts } = await getContent();
   const facts = [
     [storyTexts.clientLabel, project.client],
-    [storyTexts.serviceLabel, getCategoryName(project.service)],
+    [storyTexts.serviceLabel, project.categories.map(getCategoryName).join(", ")],
     [storyTexts.durationLabel, story.duration],
     [storyTexts.usersLabel, story.users],
   ] as const;
@@ -30,7 +29,6 @@ export async function StoryHeader({ project, story }: StoryHeaderProps) {
         <Heading as="h1" size="display" className="mt-4 max-w-[17em]">
           {project.title}
         </Heading>
-        <SampleNote isSample={project.isSample} note={caseSection.sampleNote} tone="muted" />
         <dl className="mt-11 grid grid-cols-2 gap-x-8 gap-y-6 tablet:grid-cols-4">
           {facts.map(([label, value]) => (
             <div key={label} className="border-t-2 border-ink pt-4">

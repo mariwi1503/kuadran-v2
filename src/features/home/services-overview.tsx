@@ -9,6 +9,7 @@ export async function ServicesOverview() {
   return (
     <Section tone="graphite">
       <Heading className="max-w-[900px]">{homeServices.title}</Heading>
+      <p className="mt-4.5 max-w-160 text-lead text-soft-dark">{homeServices.description}</p>
       <div className="mt-14 grid gap-x-18 gap-y-10 desktop:grid-cols-[5fr_6fr]">
         <ConsultationCard />
         <div className="border-b border-line-dark">

@@ -1,6 +1,6 @@
 import type { dictionary } from "./id/dictionary";
 
-export type ServiceId = "consultation" | "desktop" | "web" | "mobile" | "custom" | "ai";
+export type ServiceId = "consultation" | "desktop" | "web" | "mobile" | "ai";
 
 export interface Service {
   id: ServiceId;
@@ -56,13 +56,15 @@ export interface Result {
 /** Layanan untuk saringan portofolio. Website adalah hasil dari Paket Website. */
 export type ProjectCategory = ServiceId | "website";
 
-export interface Project extends SampleFlag {
+export interface Project {
   slug: string;
-  service: ProjectCategory;
+  /** Satu proyek bisa mencakup beberapa layanan. */
+  categories: readonly ProjectCategory[];
   client: string;
   title: string;
   description: string;
-  result: Result;
+  /** Diisi hanya kalau angkanya sudah dipastikan bersama klien. */
+  result?: Result;
   image: ImageAsset & { alt: string };
 }
 
@@ -101,10 +103,10 @@ export interface Feature {
   isHighlighted?: boolean;
 }
 
-/** Contoh kasus singkat. Judul, gambar, dan hasilnya diambil dari proyek yang disebut. */
+/** Contoh kasus singkat. Judul dan gambarnya diambil dari proyek yang disebut. */
 export interface CaseStudy {
   slug: string;
-  problem: string;
+  need: string;
   solution: string;
 }
 
@@ -168,7 +170,7 @@ export interface AssistantTopic<TopicId extends string = string> {
 }
 
 /** Penanda yang harus sama di semua bahasa, jadi nilainya tetap diperiksa. */
-type SharedKey = "id" | "slug" | "service" | "others" | "next" | "assistantMenu";
+type SharedKey = "id" | "slug" | "categories" | "others" | "next" | "assistantMenu";
 
 /** Susunan yang sama, dengan teks dan angka yang boleh berbeda. */
 type Translated<T> = T extends (...args: never[]) => unknown

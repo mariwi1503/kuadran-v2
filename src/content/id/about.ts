@@ -27,12 +27,12 @@ export const visionMission = [
   {
     title: "Visi",
     description:
-      "Menjadi perusahaan penyedia layanan dan produk pengembangan perangkat lunak yang profesional, untuk sistem aplikasi perusahaan yang lebih baik.",
+      "Menjadi perusahaan yang menyediakan layanan dan produk profesional mengenai pengembangan teknologi perangkat lunak.",
   },
   {
     title: "Misi",
     description:
-      "Membantu pelanggan menumbuhkan bisnis lewat pengalaman perangkat lunak yang terintegrasi.",
+      "Menciptakan solusi teknologi informasi berbasis digital, yang dapat digunakan oleh seluruh lapisan masyarakat.",
   },
 ] as const satisfies readonly Feature[];
 

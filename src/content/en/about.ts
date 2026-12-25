@@ -25,11 +25,12 @@ export const visionMission = [
   {
     title: "Vision",
     description:
-      "To be a professional provider of software development services and products, for better enterprise application systems.",
+      "To be a company that provides professional services and products in software technology development.",
   },
   {
     title: "Mission",
-    description: "To help customers grow their business through an integrated software experience.",
+    description:
+      "To create digital information technology solutions that can be used by all levels of society.",
   },
 ] as const satisfies readonly Feature[];
 

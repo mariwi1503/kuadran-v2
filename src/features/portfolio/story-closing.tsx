@@ -1,13 +1,13 @@
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { getContent } from "@/content/get-content";
-import type { ProjectCategory } from "@/content/types";
+import type { Project } from "@/content/types";
 
 /** Ajakan melihat layanan terkait. */
-export async function StoryClosing({ category }: { category: ProjectCategory }) {
+export async function StoryClosing({ categories }: Pick<Project, "categories">) {
   const { appServices, site, storyTexts } = await getContent();
   const { question, serviceAction, moreAction } = storyTexts;
-  const service = appServices.find((item) => item.id === category);
+  const service = appServices.find((item) => categories.includes(item.id));
 
   return (
     <Section spacing="spacious">

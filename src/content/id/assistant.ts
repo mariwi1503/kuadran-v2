@@ -1,10 +1,10 @@
 import { formatPrice } from "@/lib/format-price";
 import { websitePackages } from "./packages";
-import { aiService, consultation, quadrantServices } from "./services";
+import { aiService, consultation, appServices } from "./services";
 import { site } from "./site";
 import type { AssistantTopic } from "../types";
 
-const [desktop, web, mobile, custom] = quadrantServices;
+const [desktop, web, mobile] = appServices;
 
 const toLink = ({ name, href }: { name: string; href: string }) => ({ label: name, href });
 
@@ -72,8 +72,6 @@ export const assistantTopics: Record<AssistantTopicId, AssistantTopic<AssistantT
         toLink(web),
         ", ",
         toLink(mobile),
-        ", ",
-        toLink(custom),
         ", dan ",
         toLink(aiService),
         ".",

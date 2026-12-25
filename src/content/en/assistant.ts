@@ -3,10 +3,10 @@ import { assistant as source, assistantMenu } from "../id/assistant";
 import type { AssistantTopicId } from "../id/assistant";
 import type { AssistantTopic } from "../types";
 import { websitePackages } from "./packages";
-import { aiService, consultation, quadrantServices } from "./services";
+import { aiService, consultation, appServices } from "./services";
 import { site } from "./site";
 
-const [desktop, web, mobile, custom] = quadrantServices;
+const [desktop, web, mobile] = appServices;
 
 const toLink = ({ name, href }: { name: string; href: string }) => ({ label: name, href });
 
@@ -48,8 +48,6 @@ export const assistantTopics: Record<AssistantTopicId, AssistantTopic<AssistantT
         toLink(web),
         ", ",
         toLink(mobile),
-        ", ",
-        toLink(custom),
         ", and ",
         toLink(aiService),
         ".",

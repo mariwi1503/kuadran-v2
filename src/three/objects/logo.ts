@@ -11,7 +11,7 @@ const PLATE_COUNT = 5;
 const STUD_SPACING = 0.152;
 const RED_QUADRANT = 3;
 
-/** Arah x dan y tiap kuadran. Urutannya sama dengan quadrantServices di content/services.ts. */
+/** Arah x dan y tiap kuadran. Urutannya sama dengan appServices di content/id/services.ts. */
 const directions = [
   [-1, 1],
   [1, 1],

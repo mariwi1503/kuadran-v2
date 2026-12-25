@@ -12,7 +12,6 @@ const objects = {
   desktop: () => import("./objects/desktop"),
   web: () => import("./objects/web"),
   mobile: () => import("./objects/mobile"),
-  custom: () => import("./objects/custom"),
   ai: () => import("./objects/ai"),
   consultation: () => import("./objects/consultation"),
   portfolio: () => import("./objects/portfolio"),

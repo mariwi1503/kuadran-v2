@@ -6,7 +6,7 @@ import { CaseResult } from "@/components/shared/case-result";
 /** Kartu proyek di daftar portofolio. */
 export async function ProjectCard({ project }: { project: Project }) {
   const { getCategoryName } = await getContent();
-  const { service, client, title, description, result, image } = project;
+  const { categories, client, title, description, result, image } = project;
 
   return (
     <article>
@@ -17,12 +17,14 @@ export async function ProjectCard({ project }: { project: Project }) {
         className="aspect-800/446 w-full bg-art-ground object-cover"
       />
       <p className="mt-6 flex flex-wrap gap-x-4.5 gap-y-0.5">
-        <span className="font-semibold">{getCategoryName(service)}</span>
-        <span className="text-muted">{client}</span>
+        <span className="font-semibold text-brand-text">
+          {categories.map(getCategoryName).join(", ")}
+        </span>
+        <span className="font-semibold">{client}</span>
       </p>
       <h2 className="mt-2 text-title leading-[1.3] font-semibold">{title}</h2>
       <p className="mt-2.5 max-w-[540px]">{description}</p>
-      <CaseResult {...result} variant="card" />
+      {result && <CaseResult {...result} variant="card" />}
     </article>
   );
 }

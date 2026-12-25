@@ -43,6 +43,8 @@ export const homeProblems = {
 
 export const homeServices = {
   title: "From advice to an application that is ready to use",
+  description:
+    "No two businesses work the same way. We custom-build every application around how you work.",
   consultation: {
     description: "Start here if you don't know exactly what you need yet.",
     points: [
@@ -66,10 +68,6 @@ export const homeServices = {
       description: "For customers and field teams",
       examples: "Examples: ordering, courier tracking, attendance",
     },
-    custom: {
-      description: "When no ready-made application fits",
-      examples: "Examples: approval flows, system integration, special processes",
-    },
     ai: {
       description: "Applications assisted by artificial intelligence",
       examples: "Examples: chat assistants, document reading, report summaries",
@@ -80,7 +78,7 @@ export const homeServices = {
 export const homeAi = {
   title: "AI for repetitive work",
   description: "Built as a new application, or added to the systems you already use.",
-  actionLabel: "More about AI App",
+  actionLabel: "More about AI Apps",
   items: [
     {
       title: "Answering customer questions",
@@ -112,12 +110,6 @@ export const homeCases = {
   ...source.homeCases,
   title: "Results you can feel in everyday work",
   actionLabel: "See the full portfolio",
-  sampleNote: "Sample data. Names, figures, and images will be replaced with real projects.",
-  lead: {
-    ...source.homeCases.lead,
-    description:
-      "Unit sales and finance data that used to be separate now goes into one desktop application.",
-  },
 } as const;
 
 export const homeProcess = {

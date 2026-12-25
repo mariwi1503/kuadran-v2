@@ -1,13 +1,12 @@
 import type { ServiceId } from "@/content/types";
 
-/** Bagian belah ketupat yang terisi: penuh untuk konsultasi, satu kuadran untuk tiap aplikasi, inti untuk AI. */
+/** Bagian belah ketupat yang terisi: penuh untuk konsultasi, satu kuadran untuk tiap aplikasi. */
 const quadrants: Record<ServiceId, string> = {
   consultation: "M20 5l15 15-15 15L5 20z",
   desktop: "M19 5v14H5z",
   web: "M21 5v14h14z",
   mobile: "M19 35V21H5z",
-  custom: "M21 35V21h14z",
-  ai: "M20 11l9 9-9 9-9-9z",
+  ai: "M21 35V21h14z",
 };
 
 interface ServiceIconProps {

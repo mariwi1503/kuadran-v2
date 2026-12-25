@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CaseResult } from "@/components/shared/case-result";
-import { SampleNote } from "@/components/shared/sample-note";
 import { Heading } from "@/components/ui/heading";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
@@ -21,10 +20,6 @@ export async function FeaturedCases() {
           {homeCases.actionLabel}
         </TextLink>
       </div>
-      <SampleNote
-        isSample={[lead, ...others].some((project) => project.isSample)}
-        note={homeCases.sampleNote}
-      />
       <article className={`${grid} items-center tablet:mt-12 tablet:grid-cols-[7fr_5fr]`}>
         <Image
           {...lead.image}
@@ -33,10 +28,10 @@ export async function FeaturedCases() {
           className="h-auto w-full"
         />
         <div>
-          <p className="text-muted">{lead.client}</p>
+          <p className="font-semibold">{lead.client}</p>
           <h3 className="mt-1.5 text-title-lg leading-[1.3] font-semibold">{lead.title}</h3>
-          <p className="mt-3.5 text-body leading-[1.6]">{homeCases.lead.description}</p>
-          <CaseResult {...lead.result} />
+          <p className="mt-3.5 text-body leading-[1.6]">{lead.description}</p>
+          {lead.result && <CaseResult {...lead.result} />}
         </div>
       </article>
       <div className={`${grid} tablet:mt-18 tablet:grid-cols-2`}>
@@ -48,9 +43,10 @@ export async function FeaturedCases() {
               sizes="(min-width: 1101px) 628px, (min-width: 701px) 48vw, 100vw"
               className="h-auto w-full"
             />
-            <p className="mt-6.5 text-muted">{project.client}</p>
+            <p className="mt-6.5 font-semibold">{project.client}</p>
             <h3 className="mt-1.5 text-title leading-[1.3] font-semibold">{project.title}</h3>
-            <CaseResult {...project.result} />
+            <p className="mt-2.5 max-w-[540px]">{project.description}</p>
+            {project.result && <CaseResult {...project.result} />}
           </article>
         ))}
       </div>

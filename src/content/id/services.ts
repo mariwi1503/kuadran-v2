@@ -15,45 +15,39 @@ export const serviceHeroActions = {
   products: { label: "Lihat yang bisa dibuat", href: "#produk" },
 } as const;
 
-/** Empat layanan yang diwakili empat kuadran logo di hero Beranda. */
-export const quadrantServices = [
+export const aiService = {
+  id: "ai",
+  slug: "ai-app",
+  name: "Aplikasi AI",
+  tagline: "Dibantu kecerdasan buatan",
+  href: "/layanan/ai-app",
+} as const satisfies Service & { slug: string };
+
+/**
+ * Semua layanan pembuatan aplikasi. Urutannya sama dengan empat kuadran logo di hero Beranda,
+ * dengan yang terakhir sebagai blok merah.
+ */
+export const appServices = [
   {
     id: "desktop",
     slug: "desktop-app",
-    name: "Desktop App",
+    name: "Aplikasi Desktop",
     tagline: "Berjalan di komputer kantor",
     href: "/layanan/desktop-app",
   },
   {
     id: "web",
     slug: "web-app",
-    name: "Web App",
+    name: "Aplikasi Web",
     tagline: "Dibuka lewat browser",
     href: "/layanan/web-app",
   },
   {
     id: "mobile",
     slug: "mobile-app",
-    name: "Mobile App",
+    name: "Aplikasi Mobile",
     tagline: "Android dan iOS",
     href: "/layanan/mobile-app",
   },
-  {
-    id: "custom",
-    slug: "custom-app",
-    name: "Custom App",
-    tagline: "Dibuat sesuai kebutuhan Anda",
-    href: "/layanan/custom-app",
-  },
+  aiService,
 ] as const satisfies readonly (Service & { slug: string })[];
-
-export const aiService = {
-  id: "ai",
-  slug: "ai-app",
-  name: "AI App",
-  tagline: "Dibantu kecerdasan buatan",
-  href: "/layanan/ai-app",
-} as const satisfies Service & { slug: string };
-
-/** Semua layanan pembuatan aplikasi, untuk menu, formulir, dan halaman layanan. */
-export const appServices = [...quadrantServices, aiService] as const;

@@ -32,7 +32,7 @@ src/
 │       ├── page.tsx              # Beranda
 │       ├── not-found.tsx
 │       ├── [...rest]/page.tsx    # Alamat tak dikenal menjadi 404 dalam bahasanya
-│       ├── layanan/[slug]/page.tsx   # Desktop, Web, Mobile, Custom, AI App (satu templat)
+│       ├── layanan/[slug]/page.tsx   # Desktop, Web, Mobile, AI (satu templat)
 │       ├── layanan/konsultasi-it/page.tsx
 │       ├── paket-website/page.tsx
 │       ├── portofolio/page.tsx
@@ -81,7 +81,7 @@ src/
 │   ├── robot/                    # Bentuk, sikap, dan panggung robot
 │   ├── engine/                   # renderer, cahaya, bahan, loop, resize
 │   ├── objects/                  # Satu berkas per benda: logo, desktop, web, mobile,
-│   │                             # custom, consultation, price-tag, portfolio, map
+│   │                             # ai, consultation, price-tag, portfolio, map
 │   └── types.ts
 │
 ├── lib/                          # cn, metadata, format harga, tautan WhatsApp
@@ -160,6 +160,7 @@ Folder ini hanya rujukan. Kecualikan dari TypeScript, ESLint, Prettier, dan pemi
 
 **Data**
 - Isi di `content` diberi tipe dari `content/types.ts` dan `as const satisfies`.
+- Proyek di portofolio adalah karya asli dan memakai nama klien. Angka hasil dan halaman ceritanya baru diisi setelah datanya dipastikan bersama klien.
 - Data yang belum asli diberi `isSample: true`, dan komponennya menampilkan tanda contoh dari nilai itu. Kalimat tandanya berbeda per bagian, jadi disimpan sebagai `sampleNote`.
 
 **Dua bahasa**
@@ -206,6 +207,8 @@ Folder ini hanya rujukan. Kecualikan dari TypeScript, ESLint, Prettier, dan pemi
 ## Wajib dijaga
 
 - Situs tersedia dalam bahasa Indonesia (utama, `lang="id"`) dan Inggris (`lang="en"`).
+- Custom App dari desain sudah dihapus atas persetujuan pemilik. Semua aplikasi memang dibuat sesuai kebutuhan, jadi Aplikasi AI mengisi tempatnya sebagai blok merah di logo.
+- Nama layanan: Aplikasi Desktop, Aplikasi Web, Aplikasi Mobile, Aplikasi AI. Dalam bahasa Inggris: Desktop Apps, Web Apps, Mobile Apps, AI Apps. "Website" hanya untuk Paket Website.
 - Jangan menyebut bahasa pemrograman atau framework di halaman.
 - Jangan membuat testimoni, angka, atau klien baru. Data di `DATA-CONTOH.md` tetap diberi tanda contoh sampai diganti.
 - Konsultasi selalu ditulis "Konsultasi gratis" ("Free consultation" dalam bahasa Inggris), tanpa batas waktu.

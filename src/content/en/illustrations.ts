@@ -12,13 +12,6 @@ export const illustrations = {
     route: "Today's route",
     notification: "New task received",
   },
-  custom: {
-    request: { title: "Request", note: "filled in by staff" },
-    budget: { title: "Budget check", note: "automatic" },
-    approval: { title: "Approval", note: "by the manager" },
-    purchase: { title: "Purchase", note: "sent to the vendor" },
-    report: { title: "Report", note: "recorded automatically" },
-  },
   ai: {
     title: "Assistant",
     question: "Is stock enough?",

@@ -179,10 +179,10 @@ export const packagesFaq = {
         "Harga itu untuk isi paket di atas. Kalau Anda butuh halaman atau fitur tambahan, kami beri tahu biayanya sebelum mulai mengerjakan. Untuk kebutuhan yang lebih besar, tersedia paket Custom.",
     },
     {
-      question: "Apa bedanya dengan Web App?",
+      question: "Apa bedanya dengan Aplikasi Web?",
       answer: [
-        "Website memperkenalkan usaha Anda. Web App dipakai untuk bekerja, misalnya mencatat pesanan atau melihat laporan. Kebutuhan seperti itu kami bahas di ",
-        { label: "layanan Web App", href: appServices[1].href },
+        "Website memperkenalkan usaha Anda. Aplikasi Web dipakai untuk bekerja, misalnya mencatat pesanan atau melihat laporan. Kebutuhan seperti itu kami bahas di ",
+        { label: "layanan Aplikasi Web", href: appServices[1].href },
         ".",
       ],
     },

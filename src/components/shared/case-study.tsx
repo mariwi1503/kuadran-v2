@@ -5,14 +5,13 @@ import { TextLink } from "@/components/ui/text-link";
 import { getContent } from "@/content/get-content";
 import type { CaseStudy as CaseStudyContent } from "@/content/types";
 import { CaseResult } from "./case-result";
-import { SampleNote } from "./sample-note";
 
 /** Bagian "Contoh kasus" di Konsultasi IT dan halaman layanan. */
-export async function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
+export async function CaseStudy({ slug, need, solution }: CaseStudyContent) {
   const { caseSection, getProject, site } = await getContent();
   const project = getProject(slug);
   const details = [
-    [caseSection.problemLabel, problem],
+    [caseSection.needLabel, need],
     [caseSection.solutionLabel, solution],
   ] as const;
 
@@ -24,7 +23,6 @@ export async function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
           {caseSection.actionLabel}
         </TextLink>
       </div>
-      <SampleNote isSample={project.isSample} note={caseSection.sampleNote} />
       <article className="mt-11 grid items-center gap-11 tablet:mt-12 tablet:grid-cols-[7fr_5fr] tablet:gap-x-8 tablet:gap-y-12 desktop:gap-14">
         <Image
           {...project.image}
@@ -33,7 +31,7 @@ export async function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
           className="h-auto w-full"
         />
         <div>
-          <p className="text-muted">{project.client}</p>
+          <p className="font-semibold">{project.client}</p>
           <h3 className="mt-1.5 mb-5.5 text-title-lg leading-[1.3] font-semibold">
             {project.title}
           </h3>
@@ -48,7 +46,7 @@ export async function CaseStudy({ slug, problem, solution }: CaseStudyContent) {
               </div>
             ))}
           </dl>
-          <CaseResult {...project.result} />
+          {project.result && <CaseResult {...project.result} />}
         </div>
       </article>
     </Section>

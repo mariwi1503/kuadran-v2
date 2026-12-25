@@ -1,6 +1,5 @@
 import { websitePackages } from "./packages";
 import type { ProjectSlug } from "./projects";
-import { aiService } from "./services";
 import type { appServices } from "./services";
 import type { ServicePage } from "../types";
 
@@ -60,12 +59,19 @@ export const servicePages = {
       { title: "Penggajian", description: "Absensi, lembur, dan slip gaji" },
       { title: "Showroom kendaraan", description: "Stok unit, penjualan, dan data pembeli" },
       { title: "Cetak dokumen dan label", description: "Format surat, faktur, dan barcode" },
+      { title: "Delivery Management System", description: "Pengaturan armada dan pengiriman" },
+      { title: "Ekspor dan impor", description: "Dokumen dan status barang" },
+      {
+        title: "Proses khusus Anda",
+        description: "Ceritakan alurnya, kami petakan",
+        isHighlighted: true,
+      },
     ],
     caseStudy: {
-      slug: "laporan-keuangan-properti",
-      problem: "Data penjualan unit dan keuangan dicatat di file terpisah oleh tiap bagian.",
+      slug: "delivery-management-system",
+      need: "Pesanan pengiriman perlu terjadwal, dan semua transaksinya bisa dipantau.",
       solution:
-        "Satu aplikasi desktop untuk penjualan, stok unit, dan keuangan, terhubung lewat server kantor.",
+        "Sistem pemesanan pengiriman di komputer kantor yang terhubung dengan aplikasi mobile.",
     },
     faq: [
       {
@@ -125,10 +131,10 @@ export const servicePages = {
       { title: "Pemesanan dan jadwal", description: "Reservasi ruang, layanan, atau tenaga" },
     ],
     caseStudy: {
-      slug: "layanan-daring",
-      problem: "Warga harus datang dan mengantre hanya untuk menyerahkan berkas.",
+      slug: "e-pendapatan",
+      need: "Keputusan perlu diambil dengan cepat berdasarkan transaksi yang sedang berjalan.",
       solution:
-        "Layanan online untuk mengisi data, mengunggah berkas, dan mengambil nomor antrean.",
+        "Aplikasi web untuk data pendapatan, retribusi daerah, dan pemantauannya, langsung dari transaksi.",
     },
     faq: [
       {
@@ -184,12 +190,15 @@ export const servicePages = {
       { title: "Keanggotaan", description: "Poin, promo, dan riwayat belanja" },
       { title: "Inspeksi lapangan", description: "Daftar periksa, foto, dan laporan" },
       { title: "Tagihan dan pembayaran", description: "Pengingat dan bukti bayar" },
+      { title: "Pencatatan meter listrik", description: "Data meter dari lapangan ke kantor" },
+      { title: "Pembayaran PPOB", description: "Pulsa, listrik, dan tagihan" },
+      { title: "Massage dan spa", description: "Reservasi, terapis, dan kasir" },
     ],
     caseStudy: {
-      slug: "pelacakan-kurir",
-      problem: "Pelanggan menelepon kantor, lalu kantor menelepon kurir satu per satu.",
+      slug: "e-samsat-kepri",
+      need: "Pajak kendaraan perlu bisa dibayar lewat berbagai pilihan pembayaran.",
       solution:
-        "Aplikasi kurir untuk memperbarui status, dan pelacakan yang bisa dibuka pelanggan.",
+        "Aplikasi mobile dengan pembayaran lewat virtual account, Bukalapak, Tokopedia, Alfamart, dan Indomaret.",
     },
     faq: [
       {
@@ -206,82 +215,6 @@ export const servicePages = {
         question: "Apakah perlu halaman admin juga?",
         answer:
           "Biasanya ya. Admin mengatur pesanan, pengguna, dan laporan lewat aplikasi web yang terhubung.",
-      },
-    ],
-  },
-  custom: {
-    title: "Aplikasi yang dibentuk mengikuti cara kerja Anda",
-    description:
-      "Untuk proses yang tidak cocok dengan aplikasi jadi. Kami mulai dari alur kerja Anda, lalu membangun sistemnya.",
-    signs: [
-      "Aplikasi jadi memaksa tim mengubah cara kerjanya",
-      "Anda memakai beberapa aplikasi yang tidak saling terhubung",
-      "Proses Anda punya aturan atau persetujuan khusus",
-      "Kebutuhan akan terus bertambah seiring usaha berkembang",
-    ],
-    strengths: {
-      title: "Dimulai dari alur kerja, bukan dari daftar fitur",
-      illustrationLabel: "Contoh alur: permintaan, cek anggaran, persetujuan, pembelian, laporan",
-      items: [
-        {
-          title: "Aturan Anda, bukan aturan aplikasi",
-          description: "Tahap persetujuan dan batas wewenang mengikuti kebijakan perusahaan.",
-        },
-        {
-          title: "Menyatukan sistem yang ada",
-          description: "Data dari aplikasi lama tetap terpakai dan saling terhubung.",
-        },
-        {
-          title: "Laporan dengan format Anda",
-          description: "Bentuk laporan sama seperti yang sudah dipakai tim.",
-        },
-        {
-          title: "Dibangun bertahap",
-          description: "Mulai dari bagian yang paling mendesak, lalu berkembang.",
-        },
-      ],
-    },
-    products: [
-      { title: "Delivery Management System", description: "Pengaturan armada dan pengiriman" },
-      { title: "Pencatatan meter listrik", description: "Data meter dari lapangan ke kantor" },
-      { title: "Massage dan spa", description: "Reservasi, terapis, dan kasir" },
-      { title: "Pembayaran PPOB", description: "Pulsa, listrik, dan tagihan" },
-      { title: "Ekspor dan impor", description: "Dokumen dan status barang" },
-      {
-        title: "Proses khusus Anda",
-        description: "Ceritakan alurnya, kami petakan",
-        isHighlighted: true,
-      },
-    ],
-    caseStudy: {
-      slug: "persetujuan-pengadaan",
-      problem: "Formulir kertas berpindah meja dan sulit diketahui sudah sampai di mana.",
-      solution:
-        "Aplikasi persetujuan bertahap yang memeriksa anggaran dan mencatat setiap keputusan.",
-    },
-    faq: [
-      {
-        question: "Apakah lebih mahal daripada aplikasi jadi?",
-        answer:
-          "Biaya awalnya biasanya lebih besar. Sebagai gantinya, Anda tidak membayar fitur yang tidak dipakai atau mengubah cara kerja tim.",
-      },
-      {
-        question: "Bisakah mulai dari bagian kecil dulu?",
-        answer:
-          "Bisa, dan sering kami sarankan. Satu proses yang paling mendesak diselesaikan dulu, lalu bagian lain menyusul.",
-      },
-      {
-        question: "Bagaimana dengan aplikasi yang sudah kami pakai?",
-        answer:
-          "Kami periksa dulu. Kalau masih layak, kami hubungkan. Kalau tidak, datanya kami pindahkan ke sistem baru.",
-      },
-      {
-        question: "Bisakah ditambahkan AI?",
-        answer: [
-          "Bisa, misalnya untuk membaca dokumen atau meringkas laporan. Contohnya ada di halaman ",
-          { label: aiService.name, href: aiService.href },
-          ".",
-        ],
       },
     ],
   },

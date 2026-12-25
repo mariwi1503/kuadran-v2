@@ -13,13 +13,6 @@ export const illustrations = {
     route: "Rute hari ini",
     notification: "Tugas baru masuk",
   },
-  custom: {
-    request: { title: "Permintaan", note: "diisi oleh staf" },
-    budget: { title: "Cek anggaran", note: "otomatis oleh sistem" },
-    approval: { title: "Persetujuan", note: "oleh manajer" },
-    purchase: { title: "Pembelian", note: "diteruskan ke vendor" },
-    report: { title: "Laporan", note: "tercatat otomatis" },
-  },
   ai: {
     title: "Asisten",
     question: "Apakah stok cukup?",

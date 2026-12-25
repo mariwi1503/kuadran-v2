@@ -1,18 +1,17 @@
 import * as source from "../id/service-pages";
 import type { ServicePage } from "../types";
 import { websitePackages } from "./packages";
-import { aiService } from "./services";
 
-const { desktop, web, mobile, custom } = source.servicePages;
+const { desktop, web, mobile } = source.servicePages;
 
 export const servicePageTexts = {
   ...source.servicePageTexts,
   objectLabel: (name: string) => `3D illustration of ${name}`,
-  signsTitle: (name: string) => `When ${name} is right for you`,
+  signsTitle: (name: string) => `When ${name} are right for you`,
   productsTitle: "What we can build for you",
   sampleNote: "This list and the answers to the questions below are still samples.",
   faqTitle: (name: string) => `Questions about ${name}`,
-  contactTitle: (name: string) => `Let's discuss your ${name}`,
+  contactTitle: (name: string) => `Let's talk about ${name}`,
 } as const;
 
 export const servicePages = {
@@ -60,12 +59,18 @@ export const servicePages = {
         title: "Document and label printing",
         description: "Letter formats, invoices, and barcodes",
       },
+      { title: "Delivery Management System", description: "Fleet and delivery management" },
+      { title: "Export and import", description: "Documents and goods status" },
+      {
+        title: "Your own process",
+        description: "Tell us how it works and we'll map it out",
+        isHighlighted: true,
+      },
     ],
     caseStudy: {
       ...desktop.caseStudy,
-      problem: "Unit sales and finance data was recorded in separate files by each department.",
-      solution:
-        "One desktop application for sales, unit stock, and finance, connected through the office server.",
+      need: "Delivery orders had to be scheduled, with every transaction monitored.",
+      solution: "A delivery order system on office computers, connected to a mobile app.",
     },
     faq: [
       {
@@ -129,8 +134,9 @@ export const servicePages = {
     ],
     caseStudy: {
       ...web.caseStudy,
-      problem: "Residents had to come in and queue just to hand over documents.",
-      solution: "An online service for entering data, uploading files, and taking a queue number.",
+      need: "Decisions had to be made quickly, based on live transactions.",
+      solution:
+        "A web application for revenue data, regional levies, and monitoring, straight from transactions.",
     },
     faq: [
       {
@@ -189,11 +195,18 @@ export const servicePages = {
       { title: "Membership", description: "Points, promotions, and purchase history" },
       { title: "Field inspection", description: "Checklists, photos, and reports" },
       { title: "Billing and payments", description: "Reminders and proof of payment" },
+      {
+        title: "Electricity meter recording",
+        description: "Meter data from the field to the office",
+      },
+      { title: "Bill payment (PPOB)", description: "Phone credit, electricity, and bills" },
+      { title: "Massage and spa", description: "Reservations, therapists, and cashier" },
     ],
     caseStudy: {
       ...mobile.caseStudy,
-      problem: "Customers called the office, then the office called couriers one by one.",
-      solution: "A courier app for updating status, and tracking that customers can open.",
+      need: "Vehicle tax had to be payable through a range of payment options.",
+      solution:
+        "A mobile app with payment through virtual accounts, Bukalapak, Tokopedia, Alfamart, and Indomaret.",
     },
     faq: [
       {
@@ -210,84 +223,6 @@ export const servicePages = {
         question: "Do we need an admin page too?",
         answer:
           "Usually, yes. Admins manage orders, users, and reports through a connected web application.",
-      },
-    ],
-  },
-  custom: {
-    title: "Applications shaped around the way you work",
-    description:
-      "For processes that ready-made applications don't fit. We start from your workflow, then build the system.",
-    signs: [
-      "Ready-made applications force your team to change how it works",
-      "You use several applications that are not connected",
-      "Your process has special rules or approvals",
-      "Your needs will keep growing as the business does",
-    ],
-    strengths: {
-      title: "It starts with the workflow, not a list of features",
-      illustrationLabel: "Sample flow: request, budget check, approval, purchase, report",
-      items: [
-        {
-          title: "Your rules, not the application's",
-          description: "Approval stages and authority limits follow company policy.",
-        },
-        {
-          title: "Bringing existing systems together",
-          description: "Data from old applications stays in use and connected.",
-        },
-        {
-          title: "Reports in your format",
-          description: "Reports look the same as the ones your team already uses.",
-        },
-        {
-          title: "Built in stages",
-          description: "Start with the most urgent part, then grow from there.",
-        },
-      ],
-    },
-    products: [
-      { title: "Delivery Management System", description: "Fleet and delivery management" },
-      {
-        title: "Electricity meter recording",
-        description: "Meter data from the field to the office",
-      },
-      { title: "Massage and spa", description: "Reservations, therapists, and cashier" },
-      { title: "Bill payment (PPOB)", description: "Phone credit, electricity, and bills" },
-      { title: "Export and import", description: "Documents and goods status" },
-      {
-        title: "Your own process",
-        description: "Tell us how it works and we'll map it out",
-        isHighlighted: true,
-      },
-    ],
-    caseStudy: {
-      ...custom.caseStudy,
-      problem: "Paper forms moved from desk to desk, and it was hard to know where they were.",
-      solution: "A staged approval application that checks the budget and records every decision.",
-    },
-    faq: [
-      {
-        question: "Is it more expensive than a ready-made application?",
-        answer:
-          "The initial cost is usually higher. In return, you don't pay for features you don't use or change how your team works.",
-      },
-      {
-        question: "Can we start with a small part?",
-        answer:
-          "Yes, and we often recommend it. The most urgent process is finished first, and other parts follow.",
-      },
-      {
-        question: "What about the applications we already use?",
-        answer:
-          "We review them first. If they are still sound, we connect them. If not, we move the data to the new system.",
-      },
-      {
-        question: "Can AI be added?",
-        answer: [
-          "Yes, for example to read documents or summarize reports. See examples on the ",
-          { label: aiService.name, href: aiService.href },
-          " page.",
-        ],
       },
     ],
   },
