@@ -44,8 +44,9 @@ export function Navbar({ content }: { content: NavigationContent }) {
             isStuck && "shadow-[0_1px_0_var(--color-line)]",
           )}
         >
-          <Container className="flex flex-wrap items-center justify-between gap-3 tablet:gap-x-8 tablet:gap-y-4">
-            <Link href={home.href}>
+          {/* Kolom kiri dan kanan sama lebar, jadi menunya tepat di tengah. */}
+          <Container className="flex items-center justify-between gap-3 nav:grid nav:grid-cols-[1fr_auto_1fr] nav:gap-6">
+            <Link href={home.href} className="justify-self-start">
               <Image
                 src="/images/brand/logo-kuadran.png"
                 alt={site.name}
@@ -61,6 +62,8 @@ export function Navbar({ content }: { content: NavigationContent }) {
               <ServicesMenu content={content} pathname={pathname} />
               <NavLink {...portfolio} pathname={pathname} />
               <NavLink {...about} pathname={pathname} />
+            </div>
+            <div className="hidden items-center gap-4 justify-self-end text-note font-medium nav:flex desktop:gap-6 desktop:text-base">
               <LanguageSwitch label={navigation.languageLabel} pathname={pathname} />
               <Button
                 href={consultation.href}

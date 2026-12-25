@@ -60,7 +60,7 @@ export function ServicesMenu({ content, pathname }: ServicesMenuProps) {
         aria-expanded={isOpen}
         aria-controls={panelId}
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 text-base leading-[normal]",
+          "inline-flex min-h-11 items-center gap-2 leading-[normal]",
           isServicesPath(pathname, content) && activeUnderline,
         )}
       >
